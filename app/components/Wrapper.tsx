@@ -7,7 +7,7 @@ interface WrapperProps {
 
 const Wrapper = ({ children, className }: WrapperProps) => {
   return (
-    <div className={classNames("max-w-375 px-4 lg:px-7", className)}>{children}</div>
+    <div className={classNames("mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-7", className)}>{children}</div>
   )
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, stagger } from "motion/react";
+import { motion } from "motion/react";
 import { useState } from "react";
 
 export const Blob = ({ className }: { className?: string }) => {

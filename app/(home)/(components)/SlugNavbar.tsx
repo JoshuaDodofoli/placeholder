@@ -15,18 +15,20 @@ interface SlugNavbarProps {
 const SlugNavbar = ({ cover, name, caption }: SlugNavbarProps) => {
     return (
         <motion.nav variants={slugItem} className="fixed top-0 left-0 w-full bg-white z-50 shadow-xs py-4">
-            <Wrapper className="flex items-center justify-between">
-                <div className="flex gap-3 items-center">
-                    <div className="relative size-12">
-                        <Image src={cover} alt={name} fill />
+            <Wrapper className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 gap-3 items-center">
+                    <div className="relative size-10 sm:size-12 shrink-0">
+                        <Image src={cover} alt={name} fill sizes="48px" className="object-cover" />
                     </div>
-                    <div className="">
+                    <div className="min-w-0">
                         <h6 className="font-medium text-base">{name}</h6>
-                        <p className="text-sm font-medium text-dark-grey/80">{caption}</p>
+                        <p className="text-sm font-medium text-dark-grey/80 truncate">{caption}</p>
                     </div>
                 </div>
                 <Link href={'/'}>
                     <motion.button
+                        type="button"
+                        aria-label="Return home"
                         variants={Buttonvariants}
                         whileHover="hover"
                         whileTap="tap"

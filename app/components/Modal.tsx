@@ -30,7 +30,7 @@ const Modal = ({ onClose }: ModalProps) => {
             animate={{ opacity: 1, backdropFilter: "blur(5px)", transition: { duration: 0.3 } }}
             exit={{ opacity: 0, transition: { delay: 0.3 } }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
+            className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
             <motion.div
             animate={{ opacity: 1, scale: 1, transition: { duration: 0.3, delay: 0.3, type: "spring", bounce: 0.35 } }}
             initial={{ opacity: 0, scale: 0.8 }}
@@ -39,7 +39,7 @@ const Modal = ({ onClose }: ModalProps) => {
             aria-modal="true"
             aria-labelledby="concept-modal-title"
             onClick={(event) => event.stopPropagation()}
-            className="bg-paper w-xs aspect-video p-4 rounded-lg relative">
+            className="bg-paper w-full max-w-xs sm:max-w-sm min-h-48 p-4 rounded-lg relative">
                 <div className="absolute top-2 right-2 flex items-center justify-end">
                     <motion.button
                         type="button"

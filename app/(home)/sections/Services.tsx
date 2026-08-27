@@ -19,9 +19,9 @@ const Services = () => {
     return (
         <section id="services" className="w-full py-4 ">
             <Wrapper>
-                <div className="flex flex-col justify-between h-[30vh] md:h-[20vh] lg:h-[40vh] xl:h-[60vh]">
+                <div className="flex flex-col justify-between lg:min-h-[40svh] xl:min-h-[60svh]">
                     <Tag text="Services" />
-                    <div className="grid grid-cols-1 lg:grid-cols-[500px_1fr] items-center py-8 mt-4 lg:mt-16">
+                    <div className="grid grid-cols-1 xl:grid-cols-[minmax(320px,500px)_minmax(0,1fr)] items-center gap-8 py-8 mt-4 lg:mt-12 xl:mt-16">
                         <ul className="flex flex-col">
                             {
                                 services.map((service, idx) => {
@@ -29,9 +29,9 @@ const Services = () => {
                                         <motion.li
                                             key={idx}
                                             onMouseEnter={() => setIsHovered(idx)}
-                                            className="group relative list-none md:py-1 lg:py-2 cursor-pointer w-fit px-2 -mx-2"
+                                            className="group relative list-none py-1 lg:py-2 cursor-pointer w-fit max-w-full px-2 -mx-2"
                                         >
-                                            <span className="relative z-10 text-3xl md:text-4xl xl:text-5xl text-black group-hover:text-paper font-medium transition-colors duration-300">
+                                            <span className="relative z-10 block text-3xl sm:text-4xl xl:text-5xl leading-none text-black group-hover:text-paper font-medium transition-colors duration-300">
                                                 {service}
                                             </span>
                                             <div className="absolute inset-0 bg-black origin-bottom scale-y-0 transition-transform duration-300 ease-out group-hover:scale-y-100 z-0 pointer-events-none"></div>
@@ -40,7 +40,7 @@ const Services = () => {
                                 })
                             }
                         </ul>
-                        <div className="w-2xl relative aspect-video hidden xl:block overflow-hidden bg-dark-grey/5">
+                        <div className="relative aspect-video hidden xl:block w-full max-w-2xl justify-self-end overflow-hidden bg-dark-grey/5">
                             <AnimatePresence>
                                 <motion.div
                                     key={isHovered}
@@ -62,10 +62,10 @@ const Services = () => {
                     </div>
                 </div>
 
-                <div className="h-[10vh] md:h-[25vh]" />
+                <div className="h-12 md:h-24 xl:h-[25vh]" />
 
-                <div className="grid min-h-[50vh] xl:min-h-[70vh] grid-cols-1 md:grid-cols-[300px_1fr] xl:grid-cols-[450px_1fr] w-full gap-4">
-                    <div className="bg-dark-grey/5 rounded-2xl p-4 flex flex-col justify-between aspect-square md:aspect-auto">
+                <div className="grid xl:min-h-[70svh] grid-cols-1 md:grid-cols-[minmax(240px,320px)_1fr] xl:grid-cols-[minmax(320px,450px)_1fr] w-full gap-4">
+                    <div className="bg-dark-grey/5 rounded-lg p-4 flex flex-col justify-between min-h-80 md:min-h-96">
                         <div className="">
                             <div className="flex items-start justify-between">
                                 <div className="size-10 rounded-lg bg-black flex items-center justify-center">
@@ -75,14 +75,14 @@ const Services = () => {
                             </div>
                             <div className="space-y-1 mt-4">
                                 <h6 className="text-2xl font-medium">Looking for something else?</h6>
-                                <p className="text-base">Interested in working together? <br />Let's talk about it.</p>
+                                <p className="text-base">Interested in working together? <br />Let&apos;s talk about it.</p>
                             </div>
                         </div>
                         <div className="">
                             <BookCallButton />
                         </div>
                     </div>
-                    <div className="bg-black rounded-2xl flex items-center justify-center aspect-square md:aspect-auto">
+                    <div className="bg-black rounded-lg flex items-center justify-center min-h-80 md:min-h-96">
                         <motion.div
                             animate={{ rotate: 90 }}
                             transition={{ duration: 1.2, repeat: Infinity }}

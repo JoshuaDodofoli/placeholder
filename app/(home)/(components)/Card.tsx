@@ -8,7 +8,7 @@ const Card = ({ name, slug, caption, images }: CardProps) => {
 
   return (
     <Link href={`/${slug}`} scroll={false}>
-      <div className="min-w-[80vw] sm:min-w-[50vw] lg:min-w-0 bg-white">
+      <div className="min-w-[82vw] sm:min-w-[48vw] md:min-w-0 snap-start bg-white">
         <div className="aspect-square w-full relative bg-stone">
           {
             images && images.length > 0 && (
@@ -36,9 +36,9 @@ const Card = ({ name, slug, caption, images }: CardProps) => {
               )
             }
           </div>
-          <div className="flex flex-col">
+          <div className="flex min-w-0 flex-col">
             <span className="text-sm font-semibold">{name}</span>
-            <p className="text-sm text-dark-grey">{caption}</p>
+            <p className="text-sm text-dark-grey leading-snug">{caption}</p>
           </div>
         </div>
       </div>

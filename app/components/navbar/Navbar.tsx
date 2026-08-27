@@ -1,7 +1,6 @@
 'use client'
 import { links } from "@/app/utils/data"
 import { useState } from "react"
-import Wrapper from "../Wrapper"
 import { AnimatePresence, motion } from "motion/react"
 import { Buttonvariants, NavItemVariants, NavVariants } from "./Anime"
 
@@ -26,9 +25,12 @@ const Navbar = () => {
     }
 
     return (
-        <nav className="fixed right-0 top-4 md:top-8 z-50">
-            <Wrapper>
+        <nav className="fixed right-4 top-4 md:right-7 md:top-8 z-50">
+            <div className="relative flex justify-end">
                 <motion.button
+                    type="button"
+                    aria-label={toggleMenu ? "Close navigation menu" : "Open navigation menu"}
+                    aria-expanded={toggleMenu}
                     variants={Buttonvariants}
                     whileHover="hover"
                     whileTap="tap"
@@ -46,7 +48,7 @@ const Navbar = () => {
                             initial="close"
                             animate="open"
                             exit="close"
-                            className="flex flex-col items-end absolute right-4 top-14 gap-2 z-60">
+                            className="flex flex-col items-end absolute right-0 top-14 gap-2 z-60">
                             {
                                 links.map((link, idx) => {
                                     return (
@@ -55,10 +57,15 @@ const Navbar = () => {
                                             whileHover={{ scale: 1.05 }}
                                             whileTap={{ scale: 0.95 }}
                                             key={idx}
-                                            onClick={() => handleNavClick(link.path)}
-                                            className="bg-black text-base text-white px-3 py-1.5 rounded-full cursor-pointer"
+                                            className="list-none"
                                         >
-                                            {link.name}
+                                            <button
+                                                type="button"
+                                                onClick={() => handleNavClick(link.path)}
+                                                className="bg-black text-base text-white px-3 py-1.5 rounded-full cursor-pointer whitespace-nowrap"
+                                            >
+                                                {link.name}
+                                            </button>
                                         </motion.li>
                                     )
                                 })
@@ -66,7 +73,7 @@ const Navbar = () => {
                         </motion.ul>
                     )}
                 </AnimatePresence>
-            </Wrapper>
+            </div>
         </nav>
     )
 }

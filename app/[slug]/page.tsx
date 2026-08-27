@@ -1,4 +1,3 @@
-import { AnimatePresence } from "motion/react";
 import { projects } from "../utils/data";
 import SlugClient from "./(components)/SlugClient";
 

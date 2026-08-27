@@ -7,13 +7,13 @@ const Footer = () => {
     <footer className="w-full mt-12">
       <hr className="text-dark-grey/30" />
       <Wrapper className="mt-8">
-        <span className="text-3xl font-space lg:text-5xl tracking-tight font-bold flex items-center justify-start w-full">
+        <span className="text-3xl sm:text-4xl xl:text-5xl leading-none font-space tracking-normal font-bold flex items-center justify-start w-full">
           Placeholder
         </span>
       </Wrapper>
 
       <Wrapper className="my-4 md:my-16">
-        <div className="flex flex-col md:flex-row justify-between w-full py-8 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto] justify-between w-full py-8 gap-8 lg:gap-20">
           <p className="max-w-xs lg:max-w-sm">Placeholder gives your unfinished work a home.</p>
           <ul>
             <span className="text-xs font-medium uppercase">Navigation</span>
