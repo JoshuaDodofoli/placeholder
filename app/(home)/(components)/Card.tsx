@@ -1,4 +1,5 @@
 import { Project } from "@/app/utils/interface";
+import Image from "next/image";
 import Link from "next/link";
 
 type CardProps = Partial<Project>;
@@ -11,7 +12,13 @@ const Card = ({ name, slug, caption, images }: CardProps) => {
         <div className="aspect-square w-full relative bg-stone">
           {
             images && images.length > 0 && (
-              <img src={images[0] ?? ""} alt={name ?? ""} className="w-full h-full object-cover" />
+              <Image
+                src={images[0] ?? ""}
+                alt={name ?? ""}
+                fill
+                sizes="(max-width: 640px) 80vw, (max-width: 1024px) 50vw, 25vw"
+                className="object-cover"
+              />
             )
           }
         </div>
@@ -19,7 +26,13 @@ const Card = ({ name, slug, caption, images }: CardProps) => {
           <div className="size-12 bg-stone relative">
             {
               images && images.length > 0 && (
-                <img src={images[1] ?? ""} alt={name ?? ""} className="w-full h-full object-cover" />
+                <Image
+                  src={images[1] ?? ""}
+                  alt=""
+                  fill
+                  sizes="48px"
+                  className="object-cover"
+                />
               )
             }
           </div>

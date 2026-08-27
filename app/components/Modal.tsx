@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from "motion/react";
+import { useEffect } from "react";
 import { Buttonvariants } from "./navbar/Anime";
 
 
@@ -9,19 +10,40 @@ interface ModalProps {
 }
 
 const Modal = ({ onClose }: ModalProps) => {
+    useEffect(() => {
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                onClose();
+            }
+        };
+
+        document.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            document.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [onClose]);
+
     return (
         <motion.div
             initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
             animate={{ opacity: 1, backdropFilter: "blur(5px)", transition: { duration: 0.3 } }}
             exit={{ opacity: 0, transition: { delay: 0.3 } }}
+            onClick={onClose}
             className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
             <motion.div
             animate={{ opacity: 1, scale: 1, transition: { duration: 0.3, delay: 0.3, type: "spring", bounce: 0.35 } }}
             initial={{ opacity: 0, scale: 0.8 }}
             exit={{ scale: 0.8, opacity: 0, transition: { duration: 0.3 } }}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="concept-modal-title"
+            onClick={(event) => event.stopPropagation()}
             className="bg-paper w-xs aspect-video p-4 rounded-lg relative">
                 <div className="absolute top-2 right-2 flex items-center justify-end">
                     <motion.button
+                        type="button"
+                        aria-label="Close modal"
                         onClick={onClose}
                         variants={Buttonvariants}
                         whileHover="hover"
@@ -34,7 +56,7 @@ const Modal = ({ onClose }: ModalProps) => {
                     </motion.button>
                 </div>
                 <div className="flex items-center justify-center h-full">
-                    <p className="text-dark-grey text-lg">This project is just a concept.</p>
+                    <p id="concept-modal-title" className="text-dark-grey text-lg">This project is just a concept.</p>
                 </div>
             </motion.div>
         </motion.div>
