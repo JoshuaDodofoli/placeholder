@@ -1,35 +1,53 @@
 'use client'
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { cubicBezier, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import { useRef } from "react";
 
 interface DriftProps {
   children: React.ReactNode;
-  by: number; // percent of its own height, up or down, between entering and leaving the screen
+  by: number; // percent of its own height it starts away from its place
   className?: string;
   style?: React.CSSProperties;
 }
 
-// Moves a little faster or slower than the page as it scrolls past.
+const settle = cubicBezier(0.3, 0.4, 0.6, 1);
+
+// Slides into place as it scrolls up to the middle of the screen, then stays there.
+// Scrolling back never plays it in reverse.
 export const Drift = ({ children, by, className, style }: DriftProps) => {
   const ref = useRef<HTMLDivElement>(null);
+  const furthest = useRef(0);
   const still = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], still ? ["0%", "0%"] : [`${by}%`, `${-by}%`]);
+  const y = useMotionValue(`${by}%`);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
 
-  return <motion.div ref={ref} className={className} style={{ ...style, y }}>{children}</motion.div>;
+  useMotionValueEvent(scrollYProgress, "change", (progress) => {
+    if (progress <= furthest.current) return;
+    furthest.current = progress;
+    y.set(`${by * (1 - settle(progress))}%`);
+  });
+
+  return <motion.div ref={ref} className={className} style={{ ...style, y: still ? 0 : y }}>{children}</motion.div>;
 };
 
 // Holds its content back as it leaves the top of the screen, so the next section
-// looks like it slides over this one.
+// looks like it slides over this one. Once it has left, it stays in place for good.
 export const SlideUnder = ({ children }: { children: React.ReactNode }) => {
   const ref = useRef<HTMLDivElement>(null);
+  const played = useRef(false);
   const still = useReducedMotion();
+  const y = useMotionValue("0%");
   const { scrollYProgress } = useScroll({ target: ref, offset: ["end end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], still ? ["0%", "0%"] : ["0%", "28%"]);
+
+  useMotionValueEvent(scrollYProgress, "change", (progress) => {
+    if (played.current) return;
+    played.current = progress >= 1;
+    // It is off screen by now, so nobody sees it go back to its place.
+    y.set(played.current ? "0%" : `${progress * 28}%`);
+  });
 
   return (
     <div ref={ref} className="relative overflow-clip">
-      <motion.div style={{ y }}>{children}</motion.div>
+      <motion.div style={{ y: still ? 0 : y }}>{children}</motion.div>
     </div>
   );
 };
