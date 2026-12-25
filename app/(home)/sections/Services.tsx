@@ -1,14 +1,50 @@
+import Blank from "@/app/components/Blank";
 import Frame from "@/app/components/Frame";
+import Handwriting from "@/app/components/Handwriting";
 import Rise from "@/app/components/Rise";
 import Tilt from "@/app/components/Tilt";
 import { services } from "@/app/utils/data";
 import classNames from "classnames";
+import Image from "next/image";
 
+// One look per service, in the same order as the services in data.ts.
 const looks = [
-  { rotate: -3, className: "bg-blush text-ink" },
-  { rotate: 2, className: "bg-cobalt text-white lg:mt-9" },
-  { rotate: -2, className: "bg-crimson text-white lg:-mt-2.5" },
-  { rotate: 3, className: "bg-plum text-white lg:mt-7" },
+  {
+    rotate: -3,
+    className: "bg-blush text-ink",
+    image: "/images/Photography/img5.webp",
+    imageRotate: 5,
+    imageClassName: "left-[19%] w-[62%]",
+    note: "hold still",
+    noteClassName: "left-[25%] bottom-[8%] -rotate-[8deg] text-white",
+  },
+  {
+    rotate: 2,
+    className: "bg-cobalt text-white lg:mt-9",
+    image: "/images/Logo-design/img4.webp",
+    imageRotate: -6,
+    imageClassName: "left-[15%] w-[70%]",
+    note: "more leg?",
+    noteClassName: "left-[19%] top-[5%] -rotate-[9deg] text-crimson",
+  },
+  {
+    rotate: -2,
+    className: "bg-crimson text-white lg:-mt-2.5",
+    image: "/images/Illustration/img6.webp",
+    imageRotate: 4,
+    imageClassName: "left-[14%] w-[72%] bg-white [&_img]:object-contain [&_img]:object-top",
+    note: "too nice",
+    noteClassName: "left-[30%] -bottom-[1%] rotate-[2deg] text-cobalt",
+  },
+  {
+    rotate: 3,
+    className: "bg-plum text-white lg:mt-7",
+    image: "/images/Graphic-design/img5.webp",
+    imageRotate: -5,
+    imageClassName: "left-[14%] w-[72%]",
+    note: "bigger!",
+    noteClassName: "left-[32%] bottom-[6%] -rotate-[8deg] text-crimson",
+  },
 ];
 
 const Services = () => {
@@ -22,11 +58,17 @@ const Services = () => {
 
             return (
               <li key={name} className="relative -mt-4 hover:z-10 first:mt-0 sm:mt-0 lg:-ml-8 lg:flex-1 lg:first:ml-0">
-                <Tilt rotate={look.rotate} straighten lift={12} delay={idx * 0.1} className={classNames("flex min-h-[300px] flex-col justify-between gap-10 p-6 pb-9 lg:min-h-[480px] lg:pb-6", look.className)}>
+                <Tilt rotate={look.rotate} straighten lift={12} delay={idx * 0.1} className={classNames("flex min-h-[300px] flex-col justify-between gap-8 p-6 pb-9 lg:min-h-[480px] lg:pb-6", idx < services.length - 1 && "lg:pr-11", look.className)}>
                   <div>
                     <h3 className="font-display text-[clamp(1.75rem,2.7vw,2.75rem)] font-black leading-none tracking-[-0.02em]">{name}</h3>
-                    <p className="mt-3.5 lg:pr-8">{line}</p>
+                    <p className="mt-3.5">{line}</p>
                   </div>
+                  <Blank delay={0.3 + idx * 0.1} className="@container aspect-[4/3] w-full">
+                    <Tilt rotate={look.imageRotate} delay={0.7 + idx * 0.1} className={classNames("absolute -top-[3%] h-[106%]", look.imageClassName)}>
+                      <Image src={look.image} alt="" fill sizes="(max-width: 640px) 60vw, (max-width: 1024px) 28vw, 15vw" className="object-cover" />
+                    </Tilt>
+                    <Handwriting delay={1.1 + idx * 0.1} className={classNames("text-[17cqw]", look.noteClassName)}>{look.note}</Handwriting>
+                  </Blank>
                   <ul>
                     {items.map((item) => <li key={item}>{item}</li>)}
                   </ul>
