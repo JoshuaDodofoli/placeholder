@@ -53,7 +53,7 @@ const ConceptNote = ({ children }: { children: React.ReactNode }) => {
             <Handwriting delay={0.6} className="inset-x-0 top-[24%] -rotate-[5deg] text-center text-[20cqw] text-crimson">you got us!</Handwriting>
           </Blank>
           <h2 id="concept-title" className="mt-6 font-display text-[clamp(2rem,9vw,3rem)] font-black leading-[0.95] tracking-[-0.03em] md:mt-8 [@media(max-height:30rem)]:mt-0">None of this is&nbsp;real</h2>
-          <p id="concept-text" className="mt-4">This whole project is just a concept, made for a portfolio. There’s no studio and no inbox, so nothing gets sent anywhere.</p>
+          <p id="concept-text" className="mt-4">This whole project is just a concept. There’s no studio and no inbox, so nothing gets sent anywhere.</p>
           <button type="button" onClick={close} className="group/roll mt-6 cursor-pointer bg-ink px-7 py-5 font-display text-[1.375rem] font-black leading-none tracking-[-0.02em] text-white transition-transform hover:-rotate-2 active:scale-95 md:mt-8"><RollText>Fair enough</RollText></button>
         </div>
       </dialog>
