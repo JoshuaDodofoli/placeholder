@@ -1,11 +1,18 @@
 'use client'
 import { links } from "@/app/utils/data";
+import Link from "next/link";
 import { useRef } from "react";
 import Blank from "../Blank";
 import Handwriting from "../Handwriting";
 import SocialLinks from "../SocialLinks";
 
-const Navbar = () => {
+interface NavbarProps {
+    // The sections live on the homepage, so other pages link back to it.
+    onHome?: boolean;
+}
+
+const Navbar = ({ onHome = false }: NavbarProps) => {
+    const base = onHome ? "" : "/";
     const menuRef = useRef<HTMLDialogElement>(null);
 
     const openMenu = () => {
@@ -26,15 +33,15 @@ const Navbar = () => {
 
     return (
         <nav aria-label="Main" className="flex items-center justify-between py-4 md:py-5">
-            <a href="#home">Placeholder</a>
+            <Link href={onHome ? "#home" : "/"}>Placeholder</Link>
             <ul className="hidden gap-8 md:flex">
                 {links.map((link) => (
                     <li key={link.path}>
-                        <a href={link.path} className="underline-offset-4 hover:underline">{link.name}</a>
+                        <Link href={base + link.path} className="underline-offset-4 hover:underline">{link.name}</Link>
                     </li>
                 ))}
             </ul>
-            <a href="#contact" className="hidden underline underline-offset-4 hover:no-underline md:block">Fill the blank</a>
+            <Link href={`${base}#contact`} className="hidden underline underline-offset-4 hover:no-underline md:block">Fill the blank</Link>
             <button type="button" onClick={openMenu} aria-haspopup="dialog" className="-my-3 cursor-pointer py-3 underline underline-offset-4 md:hidden">Menu</button>
 
             <dialog
@@ -52,7 +59,7 @@ const Navbar = () => {
                     <ul className="mt-12 font-display text-[clamp(2.5rem,15.4vw,5rem)] font-black leading-[1.12]">
                         {links.map((link) => (
                             <li key={link.path} className="tracking-[-0.03em]">
-                                <a href={link.path} onClick={closeMenu}>{link.name}</a>
+                                <Link href={base + link.path} onClick={closeMenu}>{link.name}</Link>
                             </li>
                         ))}
                     </ul>
@@ -62,7 +69,7 @@ const Navbar = () => {
                         </Blank>
                     </div>
                     <div className="mt-auto">
-                        <a href="#contact" onClick={closeMenu} className="inline-block bg-white px-8 py-6 font-display text-[1.625rem] font-black leading-none tracking-[-0.02em] text-ink">Fill the blank</a>
+                        <Link href={`${base}#contact`} onClick={closeMenu} className="inline-block bg-white px-8 py-6 font-display text-[1.625rem] font-black leading-none tracking-[-0.02em] text-ink">Fill the blank</Link>
                         <SocialLinks className="mt-6" />
                     </div>
                 </div>

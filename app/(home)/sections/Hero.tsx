@@ -14,7 +14,7 @@ const Hero = () => {
   return (
     <header id="home" className="bg-blush">
       <Frame className="flex flex-col md:min-h-[62.5vw] min-[1760px]:min-h-[1100px]">
-        <Navbar />
+        <Navbar onHome />
         <h1 className="sr-only">Placeholder</h1>
 
         {/* Sizes in cqw follow the width of the name, so everything scales together. */}
