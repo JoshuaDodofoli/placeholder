@@ -1,21 +1,20 @@
-import React from 'react'
-import Card from '../(components)/Card'
-import { projects } from '@/app/utils/data'
+import Frame from "@/app/components/Frame";
+import { projects } from "@/app/utils/data";
+import ProjectBand from "../(components)/ProjectBand";
+
+const tilts = [[3, -4], [-3, 5], [2, -3], [-4, 4]];
 
 const Projects = () => {
-    return (
-        <section id="works" className="w-full bg-black">
-            <div className="w-full flex snap-x snap-mandatory overflow-x-auto md:grid md:grid-cols-2 xl:grid-cols-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-                {
-                    projects.map((project) => {
-                        return (
-                            <Card key={project.slug} {...project} />
-                        )
-                    })
-                }
-            </div>
-        </section>
-    )
-}
+  return (
+    <section id="works">
+      <Frame className="pb-14">
+        <h2 className="display">Four blanks<br />we filled</h2>
+      </Frame>
+      {projects.map((project, idx) => (
+        <ProjectBand key={project.slug} project={project} flipped={idx % 2 === 1} tilts={tilts[idx % tilts.length]} />
+      ))}
+    </section>
+  );
+};
 
-export default Projects
+export default Projects;

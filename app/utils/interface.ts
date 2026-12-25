@@ -6,4 +6,18 @@ export interface Project {
   service: string;
   tag: string;
   images: string[];
+  home: {
+    className: string;
+    cover: string;
+    detail: string;
+    blank: string;
+    idea: string;
+    outcome: string;
+  };
+}
+
+export interface Service {
+  name: string;
+  line: string;
+  items: string[];
 }

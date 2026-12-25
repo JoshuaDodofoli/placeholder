@@ -1,81 +1,74 @@
 'use client'
-import { links } from "@/app/utils/data"
-import { useState } from "react"
-import { AnimatePresence, motion } from "motion/react"
-import { Buttonvariants, NavItemVariants, NavVariants } from "./Anime"
+import { links } from "@/app/utils/data";
+import { useRef } from "react";
+import Blank from "../Blank";
+import Handwriting from "../Handwriting";
+import SocialLinks from "../SocialLinks";
 
 const Navbar = () => {
+    const menuRef = useRef<HTMLDialogElement>(null);
 
-    const [toggleMenu, setToggleMenu] = useState(false);
+    const openMenu = () => {
+        menuRef.current?.showModal();
+        document.documentElement.style.overflow = "hidden";
+    };
 
-    const handleToggleMenu = () => {
-        setToggleMenu(prev => !prev);
-    }
+    // Runs however the menu closes: the button, a link or the Escape key.
+    const handleClose = () => {
+        document.documentElement.style.overflow = "";
+    };
 
-    const handleNavClick = (path: string) => {
-        if (path === "#") return;
-        
-        const elementId = path.replace("#", "");
-        const element = document.getElementById(elementId);
-        
-        if (element) {
-            element.scrollIntoView({ behavior: "smooth" });
-        }
-        setToggleMenu(false);
-    }
+    const closeMenu = () => {
+        // Unlock scrolling first so the link that was tapped can scroll to its section.
+        handleClose();
+        menuRef.current?.close();
+    };
 
     return (
-        <nav className="fixed right-4 top-4 md:right-7 md:top-8 z-50">
-            <div className="relative flex justify-end">
-                <motion.button
-                    type="button"
-                    aria-label={toggleMenu ? "Close navigation menu" : "Open navigation menu"}
-                    aria-expanded={toggleMenu}
-                    variants={Buttonvariants}
-                    whileHover="hover"
-                    whileTap="tap"
-                    onClick={handleToggleMenu} className="bg-white size-11 shadow-2xs relative cursor-pointer rounded-full flex flex-col items-center justify-center">
-                    <svg width="20" height="11" viewBox="0 0 20 12" fill="none">
-                        <line x1="0" y1="1" x2="20" y2="1" stroke="black" strokeWidth="2" strokeLinecap="round" />
-                        <line x1="0" y1="8" x2="20" y2="8" stroke="black" strokeWidth="2" strokeLinecap="round" />
-                    </svg>
-                </motion.button>
+        <nav aria-label="Main" className="flex items-center justify-between py-4 md:py-5">
+            <a href="#home">Placeholder</a>
+            <ul className="hidden gap-8 md:flex">
+                {links.map((link) => (
+                    <li key={link.path}>
+                        <a href={link.path} className="underline-offset-4 hover:underline">{link.name}</a>
+                    </li>
+                ))}
+            </ul>
+            <a href="#contact" className="hidden underline underline-offset-4 hover:no-underline md:block">Fill the blank</a>
+            <button type="button" onClick={openMenu} aria-haspopup="dialog" className="-my-3 cursor-pointer py-3 underline underline-offset-4 md:hidden">Menu</button>
 
-                <AnimatePresence>
-                    {toggleMenu && (
-                        <motion.ul
-                            variants={NavVariants}
-                            initial="close"
-                            animate="open"
-                            exit="close"
-                            className="flex flex-col items-end absolute right-0 top-14 gap-2 z-60">
-                            {
-                                links.map((link, idx) => {
-                                    return (
-                                        <motion.li
-                                            variants={NavItemVariants}
-                                            whileHover={{ scale: 1.05 }}
-                                            whileTap={{ scale: 0.95 }}
-                                            key={idx}
-                                            className="list-none"
-                                        >
-                                            <button
-                                                type="button"
-                                                onClick={() => handleNavClick(link.path)}
-                                                className="bg-black text-base text-white px-3 py-1.5 rounded-full cursor-pointer whitespace-nowrap"
-                                            >
-                                                {link.name}
-                                            </button>
-                                        </motion.li>
-                                    )
-                                })
-                            }
-                        </motion.ul>
-                    )}
-                </AnimatePresence>
-            </div>
+            <dialog
+                ref={menuRef}
+                onClose={handleClose}
+                aria-label="Menu"
+                data-lenis-prevent
+                className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-crimson text-white md:hidden"
+            >
+                <div className="flex min-h-full flex-col px-4 pb-8 pt-4">
+                    <div className="flex justify-between">
+                        <span>Placeholder</span>
+                        <button type="button" onClick={closeMenu} className="-my-3 cursor-pointer py-3 underline underline-offset-4">Close</button>
+                    </div>
+                    <ul className="mt-12 font-display text-[clamp(2.5rem,15.4vw,5rem)] font-black leading-[1.12]">
+                        {links.map((link) => (
+                            <li key={link.path} className="tracking-[-0.03em]">
+                                <a href={link.path} onClick={closeMenu}>{link.name}</a>
+                            </li>
+                        ))}
+                    </ul>
+                    <div className="my-8 mr-2 size-44 rotate-[5deg] self-end text-ink">
+                        <Blank className="size-full bg-blush">
+                            <Handwriting delay={0.1} className="left-[16%] top-[20%] -rotate-[8deg] text-[4rem] text-crimson">your<br />idea?</Handwriting>
+                        </Blank>
+                    </div>
+                    <div className="mt-auto">
+                        <a href="#contact" onClick={closeMenu} className="inline-block bg-white px-8 py-6 font-display text-[1.625rem] font-black leading-none tracking-[-0.02em] text-ink">Fill the blank</a>
+                        <SocialLinks className="mt-6" />
+                    </div>
+                </div>
+            </dialog>
         </nav>
-    )
-}
+    );
+};
 
-export default Navbar
+export default Navbar;

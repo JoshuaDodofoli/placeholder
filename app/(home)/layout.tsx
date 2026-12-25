@@ -1,24 +1,15 @@
-'use client'
-import { AnimatePresence, motion } from "motion/react";
 import Footer from "../components/Footer";
-import Navbar from "../components/navbar/Navbar";
-import { usePathname } from "next/navigation";
+import { fontVariables } from "../utils/fonts";
 
 export default function HomeLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-
-  const pathName = usePathname();
-
   return (
-    <AnimatePresence mode="wait">
-      <motion.div key={pathName}>
-        <Navbar />
-        {children}
-        <Footer />
-      </motion.div>
-    </AnimatePresence>
+    <div className={`${fontVariables} overflow-x-clip bg-white font-text text-[1.0625rem] font-medium leading-[1.45] text-ink md:text-lg md:leading-[1.45]`}>
+      {children}
+      <Footer />
+    </div>
   );
 }

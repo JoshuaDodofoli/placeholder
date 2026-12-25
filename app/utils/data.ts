@@ -1,40 +1,66 @@
-import { Project } from "./interface";
+import { Project, Service } from "./interface";
 
 export const links = [
-  {
-    name: "Home",
-    path: "#home",
-  },
-  {
-    name: "Works",
-    path: "#works",
-  },
-  {
-    name: "About",
-    path: "#about",
-  },
-  {
-    name: "Services",
-    path: "#services",
-  },
+  { name: "Works", path: "#works" },
+  { name: "Services", path: "#services" },
+  { name: "Drafts", path: "#drafts" },
+  { name: "Questions", path: "#questions" },
 ];
 
+// Where "Fill the blank" messages go. While this is empty the form says it isn't connected.
+export const contactEmail = "";
+
+// Leave a path empty until the real link is ready. It shows as plain text until then.
 export const socials = [
+  { name: "LinkedIn", path: "" },
+  { name: "X", path: "" },
+  { name: "Email", path: contactEmail && `mailto:${contactEmail}` },
+];
+
+export const services: Service[] = [
   {
-    name: "LinkedIn",
-    path: "#",
+    name: "Photography",
+    line: "No pictures yet? We plan, shoot and edit them.",
+    items: ["Portraits", "Editorial", "Product"],
   },
   {
-    name: "X",
-    path: "#",
+    name: "Logo design",
+    line: "A name with no face. We draw it one.",
+    items: ["Marks", "Wordmarks", "Guidelines"],
+  },
+  {
+    name: "Illustration",
+    line: "For things a photo can’t say.",
+    items: ["Characters", "Covers", "Doodles"],
+  },
+  {
+    name: "Graphic design",
+    line: "Words and pictures that need to share a page.",
+    items: ["Posters", "Packaging", "Decks"],
   },
 ];
 
-export const services = [
-  "Photography",
-  "Logo design",
-  "Illustration",
-  "Graphic design",
+export const questions = [
+  {
+    question: "What if I only have a sketch?",
+    answer: "Good. That’s our favourite place to start. A photo of it is enough.",
+  },
+  {
+    question: "Will you finish something another studio started?",
+    answer: "Yes. Send us everything, including the parts you hated.",
+  },
+  {
+    question: "How much does it cost?",
+    answer: "It depends on how big the gap is. Tell us your budget and we’ll say what fits.",
+  },
+  {
+    question: "How long does it take?",
+    answer: "We agree the dates before we start, and you see work early.",
+  },
+  {
+    question: "What if I don’t like it?",
+    answer: "You’ll see rough versions first, so there’s time to say so.",
+  },
 ];
 
 export const projects: Project[] = [
@@ -52,6 +78,14 @@ export const projects: Project[] = [
       "/images/Photography/img4.webp",
       "/images/Photography/img5.webp",
     ],
+    home: {
+      className: "bg-cobalt",
+      cover: "/images/Photography/img4.webp",
+      detail: "/images/Photography/img2.webp",
+      blank: "Shoot people the way late light finds them.",
+      idea: "One figure, one colour, no props.",
+      outcome: "Five portraits that read as one evening.",
+    },
   },
   {
     name: "Scrawl",
@@ -67,6 +101,14 @@ export const projects: Project[] = [
       "/images/Illustration/img4.webp",
       "/images/Illustration/img5.webp",
     ],
+    home: {
+      className: "bg-plum",
+      cover: "/images/Illustration/img1.webp",
+      detail: "/images/Illustration/img6.webp",
+      blank: "Draw first. Decide what it is later.",
+      idea: "One pen, one sitting, no undo.",
+      outcome: "A set of faces nobody planned.",
+    },
   },
   {
     name: "Ova Studio",
@@ -82,6 +124,14 @@ export const projects: Project[] = [
       "/images/Logo-design/img4.webp",
       "/images/Logo-design/img5.webp",
     ],
+    home: {
+      className: "bg-ink",
+      cover: "/images/Logo-design/img3.webp",
+      detail: "/images/Logo-design/img4.webp",
+      blank: "Give a small studio a mark that shouts.",
+      idea: "Two shapes, cut until they start to dance.",
+      outcome: "An identity that works in one colour.",
+    },
   },
   {
     name: "Terrain",
@@ -97,5 +147,13 @@ export const projects: Project[] = [
       "/images/Graphic-design/img4.webp",
       "/images/Graphic-design/img5.webp",
     ],
+    home: {
+      className: "bg-crimson",
+      cover: "/images/Graphic-design/img3.webp",
+      detail: "/images/Graphic-design/img4.webp",
+      blank: "Make outdoor gear look nothing like outdoor gear.",
+      idea: "City people, dressed for weather that never comes.",
+      outcome: "Posters, covers and a very strange lookbook.",
+    },
   },
 ];

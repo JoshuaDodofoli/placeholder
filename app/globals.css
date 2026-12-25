@@ -7,6 +7,12 @@
   --black: #000000;
   --white: #ffffff;
   --accent: #fffb00;
+
+  --ink: #0a0a0a;
+  --cobalt: #1d2bdb;
+  --crimson: #c9140e;
+  --blush: #f6bdf0;
+  --plum: #3a0f2e;
 }
 
 @theme inline {
@@ -16,10 +22,16 @@
   --color-black: var(--black);
   --color-white: var(--white);
   --color-brand: var(--accent);
+  --color-ink: var(--ink);
+  --color-cobalt: var(--cobalt);
+  --color-crimson: var(--crimson);
+  --color-blush: var(--blush);
+  --color-plum: var(--plum);
 
   --font-google: var(--font-google-sans);
-  --font-space: var(--font-space-grotesk);
-  --font-mono: var(--font-dm-mono);
+  --font-text: var(--font-inter-tight);
+  --font-display: var(--font-anybody);
+  --font-hand: var(--font-covered);
 
   --text-xs: 0.625rem; /* 10px */
   --text-sm: 0.813rem; /* 13px */
@@ -45,10 +57,19 @@ body {
   display: none;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  @apply tracking-normal 
+/* In the base layer so tracking utilities can override it. */
+@layer base {
+  h1, h2, h3, h4, h5, h6,
+  p, span, li, div {
+    @apply tracking-normal;
+  }
 }
 
-p, span, li, div {
-  @apply tracking-normal
+/* Big Anybody headings. */
+@utility display {
+  font-family: var(--font-anybody), sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.75rem, 6.1vw, 6.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
 }

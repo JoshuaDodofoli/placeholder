@@ -1,27 +1,52 @@
-import Wrapper from '@/app/components/Wrapper'
-import BookCallButton from '../(components)/BookCallButton'
+import Blank from "@/app/components/Blank";
+import Frame from "@/app/components/Frame";
+import Handwriting from "@/app/components/Handwriting";
+import Navbar from "@/app/components/navbar/Navbar";
+import Tilt from "@/app/components/Tilt";
+import Wordmark from "@/app/components/Wordmark";
+import Image from "next/image";
+
+const Photo = () => (
+  <Image src="/images/Photography/img4.webp" alt="" fill preload sizes="(max-width: 768px) 56vw, 360px" className="object-cover" />
+);
 
 const Hero = () => {
   return (
-    <section id="home" className="min-h-[60svh] lg:min-h-[70svh] xl:min-h-[80svh] flex flex-col justify-between w-full">
-      <div className="mt-4 md:mt-8">
-        <Wrapper>
-          <span className="text-3xl sm:text-4xl xl:text-5xl leading-[0.95] font-space tracking-normal font-bold flex items-center justify-start w-full">
-            Placeholder
-          </span>
-        </Wrapper>
-      </div>
+    <header id="home" className="bg-blush">
+      <Frame className="flex flex-col md:min-h-[62.5vw] min-[1760px]:min-h-[1100px]">
+        <Navbar />
+        <h1 className="sr-only">Placeholder</h1>
 
-      <Wrapper>
-        <div className="flex flex-col md:flex-row md:items-end justify-between w-full gap-8 pb-4 md:pb-6">
-          <h1 className="text-3xl sm:text-4xl xl:text-5xl leading-[0.95] tracking-normal max-w-[12ch] sm:max-w-[14ch] xl:max-w-2xl font-medium">Filling the gaps for ideas still in progress</h1>
-          <div className="flex md:justify-end">
-            <BookCallButton />
+        {/* Sizes in cqw follow the width of the name, so everything scales together. */}
+        <div className="@container relative mt-1 md:mt-[3.6vw] min-[1760px]:mt-16">
+          <div className="md:hidden">
+            <Wordmark name="placeSmall" className="w-full" />
+            <Blank className="my-3 aspect-[358/270] bg-white">
+              <Tilt rotate={6} className="absolute left-[28%] top-[3%] h-[92.6%] w-[55.9%]"><Photo /></Tilt>
+            </Blank>
+            <Wordmark name="holderSmall" className="w-full" />
           </div>
+          <div className="hidden md:block">
+            <div className="flex items-start justify-between">
+              <Wordmark name="place" className="w-[70.1cqw]" />
+              <Blank className="-mt-[1.7cqw] aspect-[400/348] w-[28.7cqw] bg-white">
+                <Tilt rotate={6} className="absolute -top-[1.1%] left-[15.5%] h-[104%] w-[72.5%]"><Photo /></Tilt>
+              </Blank>
+            </div>
+            <Wordmark name="holder" className="relative -mt-[1.4cqw] w-full" />
+          </div>
+          <Handwriting delay={0.7} className="left-[6.7%] top-[96.5%] -rotate-[5deg] text-[17.5cqw] text-crimson md:left-[32%] md:top-[46%] md:-rotate-[6deg] md:text-[9.5cqw]">
+            your idea here
+          </Handwriting>
         </div>
-      </Wrapper>
-    </section>
-  )
-}
 
-export default Hero
+        <div className="mt-24 flex items-end justify-between pb-5 text-2xl leading-[1.15] md:mt-auto md:pb-7 md:pt-10 lg:text-[2rem] lg:leading-[1.15]">
+          <p className="tracking-[-0.02em]">A design studio for things<br />that aren’t finished yet.</p>
+          <p className="hidden tracking-[-0.02em] md:block">Photography, logos,<br />illustration, graphic design</p>
+        </div>
+      </Frame>
+    </header>
+  );
+};
+
+export default Hero;
