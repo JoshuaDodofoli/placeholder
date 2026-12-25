@@ -42,6 +42,7 @@ const ReturningBar = ({ children }: { children: React.ReactNode }) => {
     if (shown === null) return null;
 
     // Placed on the body because the header it belongs to moves as the page scrolls.
+    // It has no background: the words invert whatever is behind them, so they read over any colour.
     return createPortal(
         <AnimatePresence>
             {shown && (
@@ -51,9 +52,9 @@ const ReturningBar = ({ children }: { children: React.ReactNode }) => {
                     animate={{ y: 0 }}
                     exit={{ y: "-100%" }}
                     transition={{ duration: 0.45, ease: easeOut }}
-                    className="fixed inset-x-0 top-0 z-40 border-b-2 border-ink bg-white text-ink"
+                    className="pointer-events-none fixed inset-x-0 top-0 z-40 text-white mix-blend-difference"
                 >
-                    <Frame className="flex items-center justify-between py-4 md:py-5">{children}</Frame>
+                    <Frame className="flex items-center justify-between py-4 *:pointer-events-auto md:py-5">{children}</Frame>
                 </motion.nav>
             )}
         </AnimatePresence>,
