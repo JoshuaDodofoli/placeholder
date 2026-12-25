@@ -1,13 +1,6 @@
 @import "tailwindcss";
 
 :root {
-  --grey-1: #f6f4f1;
-  --grey-2: #e4ded2;
-  --grey-3: #454545;
-  --black: #000000;
-  --white: #ffffff;
-  --accent: #fffb00;
-
   --ink: #0a0a0a;
   --cobalt: #1d2bdb;
   --crimson: #c9140e;
@@ -16,19 +9,12 @@
 }
 
 @theme inline {
-  --color-paper: var(--grey-1);
-  --color-stone: var(--grey-2);
-  --color-dark-grey: var(--grey-3);
-  --color-black: var(--black);
-  --color-white: var(--white);
-  --color-brand: var(--accent);
   --color-ink: var(--ink);
   --color-cobalt: var(--cobalt);
   --color-crimson: var(--crimson);
   --color-blush: var(--blush);
   --color-plum: var(--plum);
 
-  --font-google: var(--font-google-sans);
   --font-text: var(--font-inter-tight);
   --font-display: var(--font-anybody);
   --font-hand: var(--font-covered);
@@ -45,16 +31,7 @@
 }
 
 body {
-  @apply bg-paper/70 font-google;
-}
-
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
+  @apply bg-white font-text text-[1.0625rem] font-medium leading-[1.45] text-ink md:text-lg md:leading-[1.45];
 }
 
 /* In the base layer so tracking utilities can override it. */

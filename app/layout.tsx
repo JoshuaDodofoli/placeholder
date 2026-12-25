@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
-import { Google_Sans } from "next/font/google";
 import "./globals.css";
 import Transition from "./components/transition/Transition";
 import LenisProvider from "./components/LenisProvider";
-
-
-const googleSans = Google_Sans({
-  variable: "--font-google-sans",
-  subsets: ["latin"],
-});
+import { fontVariables } from "./utils/fonts";
 
 export const metadata: Metadata = {
   title: "Placeholder",
@@ -23,7 +17,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${googleSans.variable} antialiased`}
+        className={`${fontVariables} antialiased`}
       >
         <LenisProvider>
           <Transition>
