@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRef } from "react";
 import Blank from "../Blank";
 import Handwriting from "../Handwriting";
+import Rise from "../Rise";
+import RollText from "../RollText";
 import SocialLinks from "../SocialLinks";
 
 interface NavbarProps {
@@ -33,15 +35,15 @@ const Navbar = ({ onHome = false }: NavbarProps) => {
 
     return (
         <nav aria-label="Main" className="flex items-center justify-between py-4 md:py-5">
-            <Link href={onHome ? "#home" : "/"}>Placeholder</Link>
+            <Link href={onHome ? "#home" : "/"} className="group/roll"><RollText>Placeholder</RollText></Link>
             <ul className="hidden gap-8 md:flex">
                 {links.map((link) => (
                     <li key={link.path}>
-                        <Link href={base + link.path} className="underline-offset-4 hover:underline">{link.name}</Link>
+                        <Link href={base + link.path} className="group/roll"><RollText>{link.name}</RollText></Link>
                     </li>
                 ))}
             </ul>
-            <Link href={`${base}#contact`} className="hidden underline underline-offset-4 hover:no-underline md:block">Fill the blank</Link>
+            <Link href={`${base}#contact`} className="group/roll hidden border-b md:block"><RollText>Fill the blank</RollText></Link>
             <button type="button" onClick={openMenu} aria-haspopup="dialog" className="-my-3 cursor-pointer py-3 underline underline-offset-4 md:hidden">Menu</button>
 
             <dialog
@@ -57,15 +59,15 @@ const Navbar = ({ onHome = false }: NavbarProps) => {
                         <button type="button" onClick={closeMenu} className="-my-3 cursor-pointer py-3 underline underline-offset-4">Close</button>
                     </div>
                     <ul className="mt-12 font-display text-[clamp(2.5rem,15.4vw,5rem)] font-black leading-[1.12]">
-                        {links.map((link) => (
+                        {links.map((link, idx) => (
                             <li key={link.path} className="tracking-[-0.03em]">
-                                <Link href={base + link.path} onClick={closeMenu}>{link.name}</Link>
+                                <Link href={base + link.path} onClick={closeMenu}><Rise as="span" delay={0.25 + idx * 0.06}>{link.name}</Rise></Link>
                             </li>
                         ))}
                     </ul>
                     <div className="my-8 mr-2 size-44 rotate-[5deg] self-end text-ink">
-                        <Blank className="size-full bg-blush">
-                            <Handwriting delay={0.1} className="left-[16%] top-[20%] -rotate-[8deg] text-[4rem] text-crimson">your<br />idea?</Handwriting>
+                        <Blank delay={0.3} className="size-full bg-blush">
+                            <Handwriting delay={0.9} className="left-[16%] top-[20%] -rotate-[8deg] text-[4rem] text-crimson">your<br />idea?</Handwriting>
                         </Blank>
                     </div>
                     <div className="mt-auto">

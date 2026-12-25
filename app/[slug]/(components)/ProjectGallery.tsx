@@ -1,4 +1,5 @@
 import Blank from "@/app/components/Blank";
+import { Drift } from "@/app/components/Drift";
 import Frame from "@/app/components/Frame";
 import Handwriting from "@/app/components/Handwriting";
 import Tilt from "@/app/components/Tilt";
@@ -6,6 +7,9 @@ import type { ProjectPage } from "@/app/utils/projectPages";
 import classNames from "classnames";
 import Image from "next/image";
 import { scale } from "./scale";
+
+// How far each picture drifts as the page scrolls, so the wall has some depth.
+const drifts = [0, 14, -8, 10, 18];
 
 const ProjectGallery = ({ gallery }: { gallery: ProjectPage["gallery"] }) => {
   return (
@@ -24,13 +28,13 @@ const ProjectGallery = ({ gallery }: { gallery: ProjectPage["gallery"] }) => {
               } as React.CSSProperties;
 
               return (
-                <Tilt
+                <Drift
                   key={idx}
-                  rotate={item.rotate ?? 0}
-                  whileHover={{ rotate: 0 }}
+                  by={drifts[idx % drifts.length]}
                   className={classNames("relative w-(--phone-width) md:absolute md:left-(--x) md:top-(--y) md:w-(--width)", idx % 2 ? "self-end" : "self-start")}
                   style={box}
                 >
+                <Tilt rotate={item.rotate ?? 0} straighten className="relative size-full">
                   {"src" in item ? (
                     <Image src={item.src} alt={item.alt} fill sizes={`(max-width: 768px) ${item.phoneWidth}vw, ${Math.ceil(item.width / 13.92)}vw`} className="object-cover" />
                   ) : (
@@ -39,6 +43,7 @@ const ProjectGallery = ({ gallery }: { gallery: ProjectPage["gallery"] }) => {
                     </Blank>
                   )}
                 </Tilt>
+                </Drift>
               );
             })}
           </div>

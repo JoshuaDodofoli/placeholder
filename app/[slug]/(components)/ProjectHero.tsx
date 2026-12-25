@@ -1,4 +1,5 @@
 import Blank from "@/app/components/Blank";
+import { SlideUnder } from "@/app/components/Drift";
 import Frame from "@/app/components/Frame";
 import Handwriting from "@/app/components/Handwriting";
 import Navbar from "@/app/components/navbar/Navbar";
@@ -27,7 +28,7 @@ const ProjectHero = ({ project, page }: ProjectHeroProps) => {
       case "word":
         return (
           <div key={idx} className={classNames("absolute", page.wordClassName)} style={{ ...position, width: scale(wordmarks[item.name].width) }}>
-            <Wordmark name={item.name} className="w-full overflow-visible" />
+            <Wordmark name={item.name} delay={item.name === firstWord.name ? 0 : 0.25} className="w-full overflow-visible" />
           </div>
         );
       case "blank":
@@ -38,14 +39,14 @@ const ProjectHero = ({ project, page }: ProjectHeroProps) => {
         );
       case "photo":
         return (
-          <Tilt key={idx} rotate={item.rotate ?? 0} className="absolute" style={{ ...position, width: scale(item.width), height: scale(item.height) }}>
+          <Tilt key={idx} rotate={item.rotate ?? 0} delay={0.7} className="absolute" style={{ ...position, width: scale(item.width), height: scale(item.height) }}>
             {photo}
           </Tilt>
         );
       case "note":
         return (
           <div key={idx} className="absolute" style={{ ...position, fontSize: scale(item.size), rotate: `${item.rotate}deg` }}>
-            <Handwriting delay={0.6} className={item.className} inline>{item.text}</Handwriting>
+            <Handwriting delay={1.1} className={item.className} inline>{item.text}</Handwriting>
           </div>
         );
     }
@@ -53,6 +54,7 @@ const ProjectHero = ({ project, page }: ProjectHeroProps) => {
 
   return (
     <header className={classNames("text-white", project.home.className)}>
+      <SlideUnder>
       <Frame>
         <Navbar />
         <h1 className="sr-only">{project.name}</h1>
@@ -64,11 +66,11 @@ const ProjectHero = ({ project, page }: ProjectHeroProps) => {
         <div className="@container md:hidden">
           <Wordmark name={firstWord.small} className={classNames("mt-1 w-full overflow-visible", page.wordClassName)} />
           <Blank className="my-3.5 aspect-[358/300]">
-            <Tilt rotate={5} className={classNames("absolute left-[21.8%] w-[61.5%]", page.phonePhotoClassName ?? "-top-[2%] h-[96.7%]")}>{photo}</Tilt>
+            <Tilt rotate={5} delay={0.7} className={classNames("absolute left-[21.8%] w-[61.5%]", page.phonePhotoClassName ?? "-top-[2%] h-[96.7%]")}>{photo}</Tilt>
           </Blank>
-          {secondWord && <Wordmark name={secondWord.small} className={classNames("w-full overflow-visible", page.wordClassName)} />}
+          {secondWord && <Wordmark name={secondWord.small} delay={0.25} className={classNames("w-full overflow-visible", page.wordClassName)} />}
           <div className={classNames("relative h-32 -rotate-[6deg] text-[17.5cqw]", secondWord ? "mt-1" : "mt-10")}>
-            <Handwriting delay={0.6} className={classNames("left-[3%] top-0", page.phoneNote.className)}>{page.phoneNote.text}</Handwriting>
+            <Handwriting delay={1.1} className={classNames("left-[3%] top-0", page.phoneNote.className)}>{page.phoneNote.text}</Handwriting>
           </div>
         </div>
 
@@ -77,6 +79,7 @@ const ProjectHero = ({ project, page }: ProjectHeroProps) => {
           <p className="tracking-[-0.02em]">Concept project</p>
         </div>
       </Frame>
+      </SlideUnder>
     </header>
   );
 };

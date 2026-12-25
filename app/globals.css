@@ -50,3 +50,59 @@ body {
   line-height: 0.95;
   letter-spacing: -0.03em;
 }
+
+/* Two hand-drawn frames, swapped a couple of times a second. */
+@keyframes shiver {
+  from { transform: rotate(0.6deg); }
+  to { transform: rotate(-0.6deg) translate(1px, 1px); }
+}
+
+@keyframes menu-drop {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shiver {
+    animation: shiver 0.5s steps(2, jump-none) infinite;
+  }
+
+  dialog[open] {
+    animation: menu-drop 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+}
+
+/* The copy that rolls in is a shadow one line below each letter. */
+.roll {
+  --line: 1.4em;
+  display: inline-block;
+  clip-path: inset(-0.15em -0.1em);
+  line-height: 1.1;
+  letter-spacing: inherit;
+}
+
+.roll span {
+  letter-spacing: inherit;
+}
+
+.roll > [aria-hidden] > span {
+  display: inline-block;
+  white-space: pre;
+  text-shadow: 0 var(--line) currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .roll > [aria-hidden] > span {
+    transition: transform 0.5s cubic-bezier(0.31, 0.75, 0.22, 1);
+  }
+
+  .group\/roll:focus-visible .roll > [aria-hidden] > span {
+    transform: translateY(calc(var(--line) * -1));
+  }
+
+  @media (hover: hover) {
+    .group\/roll:hover .roll > [aria-hidden] > span {
+      transform: translateY(calc(var(--line) * -1));
+    }
+  }
+}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import Blank from "./components/Blank";
 import Frame from "./components/Frame";
 import Handwriting from "./components/Handwriting";
+import RollText from "./components/RollText";
 import Navbar from "./components/navbar/Navbar";
 import Wordmark from "./components/Wordmark";
 
@@ -32,8 +33,8 @@ export default function NotFound() {
 
           <div className="mt-auto flex flex-col items-start gap-6 pb-8 pt-16 md:flex-row md:items-end md:justify-between md:pb-10">
             <h1 className="display max-[360px]:text-[2.25rem]"><span className="sr-only">404. </span>This page is<br />still a blank</h1>
-            <Link href="/" className="bg-ink px-8 py-6 font-display text-[1.625rem] font-black leading-none tracking-[-0.02em] text-white transition-transform max-[360px]:text-[1.375rem] hover:-rotate-2 active:scale-95 md:text-[2rem]">
-              Back to the start
+            <Link href="/" className="group/roll bg-ink px-8 py-6 font-display text-[1.625rem] font-black leading-none tracking-[-0.02em] text-white transition-transform max-[360px]:text-[1.375rem] hover:-rotate-2 active:scale-95 md:text-[2rem]">
+              <RollText>Back to the start</RollText>
             </Link>
           </div>
         </main>

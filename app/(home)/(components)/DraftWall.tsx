@@ -5,6 +5,7 @@ import classNames from "classnames";
 import { motion } from "motion/react";
 import Image from "next/image";
 import { useRef } from "react";
+import { useShown } from "@/app/components/useShown";
 
 // Positions are percentages of the wall: first for phones, then for large screens.
 const drafts = [
@@ -39,6 +40,8 @@ const drafts = [
 const DraftWall = () => {
   const wallRef = useRef<HTMLDivElement>(null);
 
+  const shown = useShown(wallRef, 0.2);
+
   return (
     <div ref={wallRef} className="relative mt-10 aspect-[358/560] max-w-[560px] lg:-mt-[13%] lg:aspect-[1392/800] lg:max-w-none">
       {drafts.map(({ rotate, className, image, note, noteClassName }, idx) => (
@@ -48,8 +51,10 @@ const DraftWall = () => {
           dragMomentum={false}
           dragConstraints={wallRef}
           dragElastic={0.15}
-          whileDrag={{ scale: 1.04, zIndex: 20 }}
-          style={{ rotate }}
+          whileDrag={{ scale: 1.06, zIndex: 20, transition: { duration: 0.2 } }}
+          initial={{ scale: 0.3, opacity: 0, rotate: rotate * 8 }}
+          animate={shown ? { scale: 1, opacity: 1, rotate } : { scale: 0.3, opacity: 0, rotate: rotate * 8 }}
+          transition={{ type: "spring", duration: 1.1, bounce: 0.4, delay: shown ? idx * 0.09 : 0 }}
           className={classNames("absolute cursor-grab touch-pan-y active:cursor-grabbing", className)}
         >
           <Blank className="@container size-full overflow-hidden bg-white">

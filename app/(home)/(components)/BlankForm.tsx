@@ -1,4 +1,5 @@
 'use client'
+import RollText from "@/app/components/RollText";
 import { contactEmail } from "@/app/utils/data";
 import classNames from "classnames";
 import { useState } from "react";
@@ -92,8 +93,8 @@ const BlankForm = () => {
           )}
         </div>
       ))}
-      <button type="submit" className="mt-8 cursor-pointer bg-white px-8 py-6 font-display text-[1.625rem] font-black leading-none tracking-[-0.02em] text-ink transition-transform hover:-rotate-2 active:scale-95 md:mt-12 md:text-[2rem]">
-        Send it
+      <button type="submit" className="group/roll mt-8 cursor-pointer bg-white px-8 py-6 font-display text-[1.625rem] font-black leading-none tracking-[-0.02em] text-ink transition-transform hover:-rotate-2 active:scale-95 md:mt-12 md:text-[2rem]">
+        <RollText>Send it</RollText>
       </button>
       <p role="status" className="mt-6 min-h-[1.45em]">{status}</p>
     </form>
