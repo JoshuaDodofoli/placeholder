@@ -3,13 +3,14 @@ import { SlideUnder } from "@/app/components/Drift";
 import Frame from "@/app/components/Frame";
 import Handwriting from "@/app/components/Handwriting";
 import Navbar from "@/app/components/navbar/Navbar";
+import Picture from "@/app/components/Picture";
+import StillButton from "@/app/components/loops/StillButton";
 import Tilt from "@/app/components/Tilt";
 import Wordmark from "@/app/components/Wordmark";
 import type { Project } from "@/app/utils/interface";
 import type { HeroItem, ProjectPage } from "@/app/utils/projectPages";
 import { wordmarks } from "@/app/utils/wordmarks";
 import classNames from "classnames";
-import Image from "next/image";
 import { scale } from "./scale";
 
 interface ProjectHeroProps {
@@ -19,7 +20,7 @@ interface ProjectHeroProps {
 
 const ProjectHero = ({ project, page }: ProjectHeroProps) => {
   const [firstWord, secondWord] = page.words;
-  const photo = <Image src={page.photo.src} alt={page.photo.alt} fill preload sizes="(max-width: 768px) 62vw, 30vw" className="object-cover" />;
+  const photo = <Picture src={page.photo.src} alt={page.photo.alt} preload sizes="(max-width: 768px) 62vw, 30vw" />;
 
   const renderItem = (item: HeroItem, idx: number) => {
     const position = { left: scale(item.x), top: scale(item.y) };
@@ -53,7 +54,7 @@ const ProjectHero = ({ project, page }: ProjectHeroProps) => {
   };
 
   return (
-    <header className={classNames("text-white", project.home.className)}>
+    <header className={project.home.className}>
       <SlideUnder>
       <Frame>
         <Navbar />
@@ -76,6 +77,7 @@ const ProjectHero = ({ project, page }: ProjectHeroProps) => {
 
         <div className="flex flex-col justify-between gap-2 pb-5 text-2xl leading-[1.15] md:flex-row md:pb-7 lg:text-[2rem] lg:leading-[1.15]">
           <p className="tracking-[-0.02em]">{project.service}</p>
+          {typeof page.photo.src !== "string" && <StillButton />}
           <p className="tracking-[-0.02em]">Concept project</p>
         </div>
       </Frame>

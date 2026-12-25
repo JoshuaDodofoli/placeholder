@@ -14,7 +14,7 @@ interface NextProjectProps {
 
 const NextProject = ({ project, page }: NextProjectProps) => {
   return (
-    <Link href={`/${project.slug}`} className={classNames("group block text-white focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-white", project.home.className)}>
+    <Link href={`/${project.slug}`} className={classNames("group block focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-current", project.home.className)}>
       <Frame className="pb-10 pt-8 md:pb-16 md:pt-14">
         <p className="text-2xl tracking-[-0.02em] underline-offset-4 group-hover:underline lg:text-[2rem]">
           Next blank<span className="sr-only">: {project.name}</span>

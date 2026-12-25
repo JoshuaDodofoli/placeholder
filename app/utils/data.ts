@@ -84,7 +84,7 @@ export const projects: Project[] = [
       "/images/Photography/img5.webp",
     ],
     home: {
-      className: "bg-cobalt",
+      className: "bg-cobalt text-white",
       cover: "/images/Photography/img4.webp",
       detail: "/images/Photography/img2.webp",
       blank: "Shoot people the way late light finds them.",
@@ -107,7 +107,7 @@ export const projects: Project[] = [
       "/images/Illustration/img5.webp",
     ],
     home: {
-      className: "bg-plum",
+      className: "bg-plum text-white",
       cover: "/images/Illustration/img1.webp",
       detail: "/images/Illustration/img6.webp",
       blank: "Draw first. Decide what it is later.",
@@ -130,7 +130,7 @@ export const projects: Project[] = [
       "/images/Logo-design/img5.webp",
     ],
     home: {
-      className: "bg-ink",
+      className: "bg-ink text-white",
       cover: "/images/Logo-design/img3.webp",
       detail: "/images/Logo-design/img4.webp",
       blank: "Give a small studio a mark that shouts.",
@@ -153,12 +153,29 @@ export const projects: Project[] = [
       "/images/Graphic-design/img5.webp",
     ],
     home: {
-      className: "bg-crimson",
+      className: "bg-crimson text-white",
       cover: "/images/Graphic-design/img3.webp",
       detail: "/images/Graphic-design/img4.webp",
       blank: "Make outdoor gear look nothing like outdoor gear.",
       idea: "City people, dressed for weather that never comes.",
       outcome: "Posters, covers and a very strange lookbook.",
+    },
+  },
+  {
+    name: "Restless",
+    slug: "project-5",
+    caption: "Looping motion studies",
+    desc: "Restless is a set of short animated loops about shapes that can’t sit still. Each one gets a single habit, such as bouncing, walking or staring, and repeats it for as long as you let it.",
+    service: "Motion design",
+    tag: "Concept",
+    images: [],
+    home: {
+      className: "bg-blush text-ink",
+      cover: { loop: "stroll" },
+      detail: { loop: "stare" },
+      blank: "Make things move without showing off.",
+      idea: "Give a plain shape one bad habit.",
+      outcome: "Five loops that never get tired.",
     },
   },
 ];

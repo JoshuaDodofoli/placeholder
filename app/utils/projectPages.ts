@@ -1,3 +1,4 @@
+import type { Source } from "./interface";
 import type { WordmarkName } from "./wordmarks";
 
 // Sizes and positions are in pixels on a 1392px wide canvas, the content width of a
@@ -18,12 +19,12 @@ export type HeroItem =
 
 export type GalleryItem = Box & {
   phoneWidth: number; // percent of the screen's content width
-} & ({ src: string; alt: string } | { note: string; className: string });
+} & ({ src: Source; alt: string } | { note: string; className: string });
 
 export interface ProjectPage {
   wordClassName: string;
   words: { name: WordmarkName; small: WordmarkName }[];
-  photo: { src: string; alt: string };
+  photo: { src: Source; alt: string };
   hero: HeroItem[];
   phoneNote: { text: string; className: string };
   phonePhotoClassName?: string;
@@ -143,6 +144,33 @@ export const projectPages: Record<string, ProjectPage> = {
         { src: "/images/Graphic-design/img2.webp", alt: "Grainy black and white spread with a masked figure", x: 616, y: 860, width: 776, height: 700, rotate: -2, phoneWidth: 84 },
         { src: "/images/Graphic-design/img5.webp", alt: "Small engraved label on grey card", x: 36, y: 900, width: 380, height: 380, rotate: -4, phoneWidth: 62 },
         { note: "mountain\n(sorry)", className: "text-crimson", x: 256, y: 1230, width: 300, height: 360, rotate: 3, phoneWidth: 75 },
+      ],
+    },
+  },
+  "project-5": {
+    wordClassName: "text-cobalt",
+    words: [{ name: "restless", small: "restlessSmall" }],
+    photo: { src: { loop: "stroll" }, alt: "Animation of an empty picture frame walking along on two legs" },
+    hero: [
+      { type: "blank", x: 792, y: 12, width: 600, height: 420 },
+      { type: "photo", x: 902, y: 0, width: 368, height: 460, rotate: 4 },
+      { type: "word", name: "restless", x: 0, y: 400 },
+      { type: "note", text: "sit still!", x: 96, y: 128, size: 200, rotate: -7, className: "text-crimson" },
+    ],
+    phoneNote: { text: "sit still!", className: "text-crimson" },
+    lead: "Shapes with one bad habit each, and nobody to stop them.",
+    blank: "Most things on a screen move to get your attention. We wanted some that move because they can’t help it.",
+    idea: "Pick a plain shape. Give it one habit. Let it repeat until it starts to have a personality.",
+    outcome: "A ball that never reaches the bottom, a frame that walked off the wall, and twelve eyes that saw you scroll.",
+    gallery: {
+      className: "bg-white",
+      height: 1700,
+      items: [
+        { src: { loop: "stairs" }, alt: "Animation of a ball bouncing down stairs that never end", x: 0, y: 0, width: 720, height: 800, phoneWidth: 100 },
+        { src: { loop: "stare" }, alt: "Animation of twelve eyes glancing around and blinking", x: 836, y: 70, width: 480, height: 600, rotate: 3, phoneWidth: 70 },
+        { src: { loop: "stretch" }, alt: "Animation of the words please sit still, stretching and squashing", x: 676, y: 790, width: 640, height: 780, rotate: -2, phoneWidth: 84 },
+        { src: { loop: "turn" }, alt: "Animation of a pattern of quarter circles turning in a wave", x: 60, y: 900, width: 440, height: 440, rotate: -3, phoneWidth: 62 },
+        { note: "still\ngoing", className: "text-crimson", x: 330, y: 1270, width: 300, height: 330, rotate: 3, phoneWidth: 75 },
       ],
     },
   },

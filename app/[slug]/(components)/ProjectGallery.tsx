@@ -2,10 +2,10 @@ import Blank from "@/app/components/Blank";
 import { Drift } from "@/app/components/Drift";
 import Frame from "@/app/components/Frame";
 import Handwriting from "@/app/components/Handwriting";
+import Picture from "@/app/components/Picture";
 import Tilt from "@/app/components/Tilt";
 import type { ProjectPage } from "@/app/utils/projectPages";
 import classNames from "classnames";
-import Image from "next/image";
 import { scale } from "./scale";
 
 // How far each picture drifts as the page scrolls, so the wall has some depth.
@@ -36,7 +36,7 @@ const ProjectGallery = ({ gallery }: { gallery: ProjectPage["gallery"] }) => {
                 >
                 <Tilt rotate={item.rotate ?? 0} straighten className="relative size-full">
                   {"src" in item ? (
-                    <Image src={item.src} alt={item.alt} fill sizes={`(max-width: 768px) ${item.phoneWidth}vw, ${Math.ceil(item.width / 13.92)}vw`} className="object-cover" />
+                    <Picture src={item.src} alt={item.alt} sizes={`(max-width: 768px) ${item.phoneWidth}vw, ${Math.ceil(item.width / 13.92)}vw`} />
                   ) : (
                     <Blank className="@container size-full overflow-hidden bg-white text-ink">
                       <Handwriting className={classNames("left-[12%] top-[32%] -rotate-[7deg] whitespace-pre text-[20cqw]", item.className)}>{item.note}</Handwriting>

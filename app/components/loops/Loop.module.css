@@ -1,0 +1,138 @@
+/* Everything is paused until the loop is on screen. The doubled class outranks the
+   "animation" shorthands below, which would otherwise reset these two. */
+.loop.loop * {
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+
+.loop.playing * {
+  animation-play-state: running;
+}
+
+:global(html[data-still]) .loop * {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loop * {
+    animation-play-state: paused !important;
+  }
+}
+
+/* Stairs: one bounce per step. */
+.stairs { animation: stairs 0.72s linear; }
+.hop { animation: hop 0.72s; }
+.squash { animation: squash 0.72s linear; }
+.stairs, .hop, .squash { animation-delay: -0.2s; }
+
+@keyframes stairs {
+  to { transform: translate(-100px, -80px); }
+}
+@keyframes hop {
+  0%, 100% { transform: translateY(0); animation-timing-function: cubic-bezier(0.2, 0.55, 0.45, 1); }
+  50% { transform: translateY(-125px); animation-timing-function: cubic-bezier(0.55, 0, 0.8, 0.45); }
+}
+@keyframes squash {
+  0%, 100% { transform: scale(1.25, 0.68); }
+  14% { transform: scale(0.88, 1.14); }
+  50% { transform: scale(1); }
+  92% { transform: scale(0.9, 1.12); }
+}
+
+/* Stroll: a walk cycle. The leg swings back evenly while its foot is on the ground. */
+.thigh { animation: thigh 1s linear; }
+.shin { animation: shin 1s linear; }
+.foot { animation: foot 1s linear; }
+.far { animation-delay: -0.5s; }
+.bob { animation: bob 0.5s ease-in-out; }
+.sway { animation: sway 1s ease-in-out; }
+.ground { animation: ground 1.9s linear; }
+.wall { animation: wall 9s linear; }
+
+@keyframes thigh {
+  0%, 100% { transform: rotate(-26deg); }
+  50% { transform: rotate(26deg); }
+  62% { transform: rotate(14deg); }
+  76% { transform: rotate(-16deg); }
+  90% { transform: rotate(-32deg); }
+}
+@keyframes shin {
+  0%, 100% { transform: rotate(3deg); }
+  12% { transform: rotate(10deg); }
+  28% { transform: rotate(4deg); }
+  50% { transform: rotate(8deg); }
+  63% { transform: rotate(58deg); }
+  76% { transform: rotate(62deg); }
+  90% { transform: rotate(24deg); }
+}
+@keyframes foot {
+  0%, 100% { transform: rotate(8deg); }
+  10% { transform: rotate(6deg); }
+  25% { transform: rotate(-4deg); }
+  40% { transform: rotate(-20deg); }
+  50% { transform: rotate(-14deg); }
+  63% { transform: rotate(-22deg); }
+  76% { transform: rotate(-30deg); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(14px); }
+  50% { transform: translateY(0); }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(3deg); }
+  50% { transform: rotate(-3deg); }
+}
+@keyframes ground {
+  to { transform: translateX(-520px); }
+}
+@keyframes wall {
+  to { transform: translateX(-440px); }
+}
+
+/* Stare: quick glances with long pauses. */
+.glance { animation: glance 6s cubic-bezier(0.7, 0, 0.2, 1); }
+.odd { animation-direction: reverse; }
+.blink { animation: blink 4.9s; }
+
+@keyframes glance {
+  0%, 16% { transform: translate(-24px, 0); }
+  20%, 34% { transform: translate(24px, 0); }
+  38%, 54% { transform: translate(18px, 16px); }
+  58%, 74% { transform: translate(0, 0); }
+  78%, 90% { transform: translate(-16px, -15px); }
+  94%, 100% { transform: translate(-24px, 0); }
+}
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.04); }
+}
+
+/* Stretch: 500 units of height shared by three rows and two gaps of 10. */
+.row1 { transform: scaleY(3.2); animation: row1 4.2s cubic-bezier(0.76, 0, 0.24, 1); }
+.row2 { transform: translateY(330px) scaleY(0.8); animation: row2 4.2s cubic-bezier(0.76, 0, 0.24, 1); }
+.row3 { transform: translateY(420px) scaleY(0.8); animation: row3 4.2s cubic-bezier(0.76, 0, 0.24, 1); }
+
+@keyframes row1 {
+  0%, 12%, 100% { transform: scaleY(3.2); }
+  33%, 45%, 66%, 78% { transform: scaleY(0.8); }
+}
+@keyframes row2 {
+  0%, 12%, 100% { transform: translateY(330px) scaleY(0.8); }
+  33%, 45% { transform: translateY(90px) scaleY(3.2); }
+  66%, 78% { transform: translateY(90px) scaleY(0.8); }
+}
+@keyframes row3 {
+  0%, 12%, 33%, 45%, 100% { transform: translateY(420px) scaleY(0.8); }
+  66%, 78% { transform: translateY(180px) scaleY(3.2); }
+}
+
+/* Turn: a quarter at a time. */
+.turn { animation: turn 6s cubic-bezier(0.76, 0, 0.24, 1); }
+
+@keyframes turn {
+  0%, 8% { transform: rotate(0deg); }
+  25%, 33% { transform: rotate(90deg); }
+  50%, 58% { transform: rotate(180deg); }
+  75%, 83% { transform: rotate(270deg); }
+  100% { transform: rotate(360deg); }
+}

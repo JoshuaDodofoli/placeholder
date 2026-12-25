@@ -1,14 +1,25 @@
 import Blank from "@/app/components/Blank";
 import Frame from "@/app/components/Frame";
 import Handwriting from "@/app/components/Handwriting";
+import Picture from "@/app/components/Picture";
 import Rise from "@/app/components/Rise";
 import Tilt from "@/app/components/Tilt";
 import { services } from "@/app/utils/data";
+import type { Source } from "@/app/utils/interface";
 import classNames from "classnames";
-import Image from "next/image";
+
+interface Look {
+  rotate: number;
+  className: string;
+  image: Source;
+  imageRotate: number;
+  imageClassName: string;
+  note: string;
+  noteClassName: string;
+}
 
 // One look per service, in the same order as the services in data.ts.
-const looks = [
+const looks: Look[] = [
   {
     rotate: -3,
     className: "bg-blush text-ink",
@@ -48,18 +59,12 @@ const looks = [
   {
     rotate: -2,
     className: "bg-blush text-ink xl:-mt-1",
-    image: "/images/Logo-design/img4.webp",
-    flipbook: true,
+    image: { loop: "stairs" },
+    imageRotate: 4,
+    imageClassName: "left-[14%] w-[72%]",
     note: "again!",
-    noteClassName: "left-[33%] bottom-[5%] -rotate-[6deg] text-crimson",
+    noteClassName: "left-[17%] bottom-[5%] -rotate-[7deg] text-white",
   },
-];
-
-// Motion design gets three sheets instead of one: the same figure tumbling across them.
-const flipbook = [
-  { rotate: -8, turn: "-rotate-[35deg]", className: "left-[3%] top-[6%]" },
-  { rotate: 3, turn: "rotate-[35deg]", className: "left-[32%] -top-[5%]" },
-  { rotate: 10, turn: "rotate-[110deg]", className: "left-[61%] top-[7%]" },
 ];
 
 const Services = () => {
@@ -79,15 +84,9 @@ const Services = () => {
                     <p className="mt-3.5">{line}</p>
                   </div>
                   <Blank delay={0.3 + idx * 0.1} className="@container aspect-[4/3] w-full">
-                    {look.flipbook ? flipbook.map(({ rotate, turn, className }, sheet) => (
-                      <Tilt key={turn} rotate={rotate} delay={0.7 + idx * 0.1 + sheet * 0.15} className={classNames("absolute aspect-[4/5] w-[36%] overflow-hidden border-2 border-ink bg-white", className)}>
-                        <Image src={look.image} alt="" fill sizes="10vw" className={classNames("object-contain", turn)} />
-                      </Tilt>
-                    )) : (
-                      <Tilt rotate={look.imageRotate ?? 0} delay={0.7 + idx * 0.1} className={classNames("absolute -top-[3%] h-[106%]", look.imageClassName)}>
-                        <Image src={look.image} alt="" fill sizes="(max-width: 640px) 60vw, (max-width: 1024px) 28vw, 15vw" className="object-cover" />
-                      </Tilt>
-                    )}
+                    <Tilt rotate={look.imageRotate} delay={0.7 + idx * 0.1} className={classNames("absolute -top-[3%] h-[106%]", look.imageClassName)}>
+                      <Picture src={look.image} alt="" sizes="(max-width: 640px) 60vw, (max-width: 1024px) 28vw, 15vw" />
+                    </Tilt>
                     <Handwriting delay={1.1 + idx * 0.1} className={classNames("text-[17cqw]", look.noteClassName)}>{look.note}</Handwriting>
                   </Blank>
                   <ul>

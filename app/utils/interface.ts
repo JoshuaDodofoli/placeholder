@@ -1,3 +1,8 @@
+import type { LoopName } from "../components/loops/Loop";
+
+// A picture file, or one of the animated loops drawn in code.
+export type Source = string | { loop: LoopName };
+
 export interface Project {
   name: string;
   slug: string;
@@ -8,8 +13,8 @@ export interface Project {
   images: string[];
   home: {
     className: string;
-    cover: string;
-    detail: string;
+    cover: Source;
+    detail: Source;
     blank: string;
     idea: string;
     outcome: string;
