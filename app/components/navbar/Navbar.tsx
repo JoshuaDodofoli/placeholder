@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import Blank from "../Blank";
 import Handwriting from "../Handwriting";
+import Logo from "../Logo";
 import Rise from "../Rise";
 import RollText from "../RollText";
 import SocialLinks from "../SocialLinks";
@@ -36,7 +37,7 @@ const Navbar = ({ onHome = false }: NavbarProps) => {
 
     const bar = (
         <>
-            <Link href={onHome ? "#home" : "/"} className="group/roll"><RollText>Placeholder</RollText></Link>
+            <Link href={onHome ? "#home" : "/"} className="group/logo -my-2 py-2"><Logo /></Link>
             <button type="button" onClick={openMenu} aria-haspopup="dialog" className="group/roll -my-3 cursor-pointer py-3"><RollText>Menu</RollText></button>
         </>
     );
@@ -54,8 +55,8 @@ const Navbar = ({ onHome = false }: NavbarProps) => {
                 className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-crimson text-white"
             >
                 <div className="relative mx-auto flex min-h-full max-w-[1760px] flex-col px-4 pb-8 pt-4 md:px-6 md:pb-10 md:pt-5">
-                    <div className="flex justify-between">
-                        <span>Placeholder</span>
+                    <div className="flex items-center justify-between">
+                        <Logo />
                         <button type="button" onClick={closeMenu} className="group/roll -my-3 cursor-pointer py-3"><RollText>Close</RollText></button>
                     </div>
                     <ul className="mt-12 font-display text-[clamp(2.5rem,15.4vw,5rem)] font-black leading-[1.12] md:mt-[5vh] md:text-[clamp(3.5rem,min(9.5vw,13.5vh),10rem)] md:leading-none">
