@@ -7,6 +7,7 @@ import Handwriting from "../Handwriting";
 import Rise from "../Rise";
 import RollText from "../RollText";
 import SocialLinks from "../SocialLinks";
+import ReturningBar from "./ReturningBar";
 
 interface NavbarProps {
     // The sections live on the homepage, so other pages link back to it.
@@ -33,10 +34,17 @@ const Navbar = ({ onHome = false }: NavbarProps) => {
         menuRef.current?.close();
     };
 
-    return (
-        <nav aria-label="Main" className="flex items-center justify-between py-4 md:py-5">
+    const bar = (
+        <>
             <Link href={onHome ? "#home" : "/"} className="group/roll"><RollText>Placeholder</RollText></Link>
             <button type="button" onClick={openMenu} aria-haspopup="dialog" className="group/roll -my-3 cursor-pointer py-3"><RollText>Menu</RollText></button>
+        </>
+    );
+
+    return (
+        <nav aria-label="Main" className="flex items-center justify-between py-4 md:py-5">
+            {bar}
+            <ReturningBar>{bar}</ReturningBar>
 
             <dialog
                 ref={menuRef}
