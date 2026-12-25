@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { projects } from "../utils/data";
-import SlugClient from "./(components)/SlugClient";
+import { projectPages } from "../utils/projectPages";
+import NextProject from "./(components)/NextProject";
+import ProjectGallery from "./(components)/ProjectGallery";
+import ProjectHero from "./(components)/ProjectHero";
+import ProjectStory from "./(components)/ProjectStory";
 
 interface PageProps {
   params: Promise<{
@@ -21,11 +25,11 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${project.name} | Placeholder`,
-    description: project.desc,
+    description: projectPages[slug].lead,
   };
 };
 
-const page = async ({ params }: PageProps) => {
+const ProjectPage = async ({ params }: PageProps) => {
 
   const { slug } = await params;
 
@@ -33,9 +37,19 @@ const page = async ({ params }: PageProps) => {
 
   if (!project) notFound();
 
+  const page = projectPages[slug];
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+
   return (
-      <SlugClient key={project.slug} project={project} />
+    <>
+      <ProjectHero project={project} page={page} />
+      <main>
+        <ProjectStory page={page} />
+        <ProjectGallery gallery={page.gallery} />
+        <NextProject project={next} page={projectPages[next.slug]} />
+      </main>
+    </>
   )
 }
 
-export default page
+export default ProjectPage
