@@ -45,7 +45,7 @@ const Hero = () => {
 
         <div className="mt-24 flex items-end justify-between pb-5 text-2xl leading-[1.15] md:mt-auto md:pb-7 md:pt-10 lg:text-[2rem] lg:leading-[1.15]">
           <Rise delay={0.8} className="tracking-[-0.02em]">A design studio for things<br />that aren’t finished yet.</Rise>
-          <Rise delay={0.9} className="hidden tracking-[-0.02em] md:block">Photography, logos,<br />illustration, graphic design</Rise>
+          <Rise delay={0.9} className="hidden tracking-[-0.02em] md:block">Photography, logos,<br />illustration, graphic<br />and motion design</Rise>
         </div>
       </Frame>
       </SlideUnder>

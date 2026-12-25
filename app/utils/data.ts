@@ -38,6 +38,11 @@ export const services: Service[] = [
     line: "Words and pictures that need to share a page.",
     items: ["Posters", "Packaging", "Decks"],
   },
+  {
+    name: "Motion design",
+    line: "Things that sit still too long. We get them moving.",
+    items: ["Logo animation", "Titles", "Loops"],
+  },
 ];
 
 export const questions = [
