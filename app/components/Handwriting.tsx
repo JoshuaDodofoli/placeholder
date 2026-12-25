@@ -24,8 +24,8 @@ const Handwriting = ({ children, className, delay = 0.2, inline = false }: Handw
       className={classNames("shiver pointer-events-none z-10 block font-hand leading-[0.9]", !inline && "absolute", !className?.includes("whitespace-") && "whitespace-nowrap", className)}
     >
       <motion.span
-        initial={{ clipPath: "inset(-20% 100% -20% -5%)" }}
-        animate={{ clipPath: shown ? "inset(-20% -5% -20% -5%)" : "inset(-20% 100% -20% -5%)" }}
+        initial={{ clipPath: "inset(-20% 100% -45% -5%)" }}
+        animate={{ clipPath: shown ? "inset(-20% -5% -45% -5%)" : "inset(-20% 100% -45% -5%)" }}
         transition={{ duration: 0.9, delay, ease: "easeInOut" }}
         className="block"
       >

@@ -1,6 +1,6 @@
 'use client'
+import { useConceptNote } from "@/app/components/ConceptNote";
 import RollText from "@/app/components/RollText";
-import { contactEmail } from "@/app/utils/data";
 import classNames from "classnames";
 import { useState } from "react";
 
@@ -28,7 +28,7 @@ const validate = ({ have, need, email }: Values): Errors => {
 
 const BlankForm = () => {
   const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState("");
+  const openConceptNote = useConceptNote();
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -41,26 +41,16 @@ const BlankForm = () => {
     const firstInvalid = fields.find(({ name }) => nextErrors[name]);
 
     setErrors(nextErrors);
-    setStatus("");
 
     if (firstInvalid) {
       form.querySelector<HTMLInputElement>(`[name="${firstInvalid.name}"]`)?.focus();
       return;
     }
 
-    if (!contactEmail) {
-      setStatus("This form isn’t connected yet, so nothing was sent.");
-      return;
-    }
-
-    const subject = encodeURIComponent(`I have a ${values.have}`);
-    const body = encodeURIComponent(`I have a ${values.have} and it needs a ${values.need}.\nWrite to me at ${values.email}.`);
-    window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
-    setStatus("Your email app should be open. Press send there and it’s ours.");
+    openConceptNote();
   };
 
   const clearError = (name: FieldName) => {
-    setStatus("");
     if (errors[name]) setErrors((current) => ({ ...current, [name]: undefined }));
   };
 
@@ -96,7 +86,6 @@ const BlankForm = () => {
       <button type="submit" className="group/roll mt-8 cursor-pointer bg-white px-8 py-6 font-display text-[1.625rem] font-black leading-none tracking-[-0.02em] text-ink transition-transform hover:-rotate-2 active:scale-95 md:mt-12 md:text-[2rem]">
         <RollText>Send it</RollText>
       </button>
-      <p role="status" className="mt-6 min-h-[1.45em]">{status}</p>
     </form>
   );
 };

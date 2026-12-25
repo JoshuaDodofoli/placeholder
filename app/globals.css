@@ -62,6 +62,10 @@ body {
   to { clip-path: inset(0); }
 }
 
+@keyframes pop {
+  from { transform: translateY(40vh) rotate(9deg) scale(0.8); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .shiver {
     animation: shiver 0.5s steps(2, jump-none) infinite;
@@ -69,6 +73,11 @@ body {
 
   dialog[open] {
     animation: menu-drop 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  /* Slides up, overshoots a little and settles. */
+  .pop[open] {
+    animation: pop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1);
   }
 }
 

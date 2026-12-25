@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import ConceptNote from "./components/ConceptNote";
 import Transition from "./components/transition/Transition";
 import LenisProvider from "./components/LenisProvider";
 import { fontVariables } from "./utils/fonts";
@@ -20,9 +21,11 @@ export default function RootLayout({
         className={`${fontVariables} antialiased`}
       >
         <LenisProvider>
-          <Transition>
-            {children}
-          </Transition>
+          <ConceptNote>
+            <Transition>
+              {children}
+            </Transition>
+          </ConceptNote>
         </LenisProvider>
       </body>
     </html>

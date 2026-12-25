@@ -7,15 +7,7 @@ export const links = [
   { name: "Questions", path: "#questions" },
 ];
 
-// Where "Fill the blank" messages go. While this is empty the form says it isn't connected.
-export const contactEmail = "";
-
-// Leave a path empty until the real link is ready. It shows as plain text until then.
-export const socials = [
-  { name: "LinkedIn", path: "" },
-  { name: "X", path: "" },
-  { name: "Email", path: contactEmail && `mailto:${contactEmail}` },
-];
+export const socials = ["LinkedIn", "X", "Email"];
 
 export const services: Service[] = [
   {
