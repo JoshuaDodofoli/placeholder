@@ -1,107 +1,105 @@
-'use client'
-import Wrapper from "@/app/components/Wrapper"
-import { projects, services } from "@/app/utils/data"
-import BookCallButton from "../(components)/BookCallButton";
-import Tag from "@/app/components/Tag";
-import { motion, AnimatePresence } from "motion/react";
-import Image from "next/image";
-import { useState } from "react";
+import Blank from "@/app/components/Blank";
+import Frame from "@/app/components/Frame";
+import Handwriting from "@/app/components/Handwriting";
+import Picture from "@/app/components/Picture";
+import Rise from "@/app/components/Rise";
+import Tilt from "@/app/components/Tilt";
+import { services } from "@/app/utils/data";
+import type { Source } from "@/app/utils/interface";
+import classNames from "classnames";
 
-const Services = () => {
-
-    const projectImg = services.map((service) => {
-        const project = projects.find((p) => p.service === service);
-        return project ? project.images[0] : "";
-    });
-
-    const [isHovered, setIsHovered] = useState<number>(0);
-
-    return (
-        <section id="services" className="w-full py-4 ">
-            <Wrapper>
-                <div className="flex flex-col justify-between lg:min-h-[40svh] xl:min-h-[60svh]">
-                    <Tag text="Services" />
-                    <div className="grid grid-cols-1 xl:grid-cols-[minmax(320px,500px)_minmax(0,1fr)] items-center gap-8 py-8 mt-4 lg:mt-12 xl:mt-16">
-                        <ul className="flex flex-col">
-                            {
-                                services.map((service, idx) => {
-                                    return (
-                                        <motion.li
-                                            key={idx}
-                                            onMouseEnter={() => setIsHovered(idx)}
-                                            className="group relative list-none py-1 lg:py-2 cursor-pointer w-fit max-w-full px-2 -mx-2"
-                                        >
-                                            <span className="relative z-10 block text-3xl sm:text-4xl xl:text-5xl leading-none text-black group-hover:text-paper font-medium transition-colors duration-300">
-                                                {service}
-                                            </span>
-                                            <div className="absolute inset-0 bg-black origin-bottom scale-y-0 transition-transform duration-300 ease-out group-hover:scale-y-100 z-0 pointer-events-none"></div>
-                                        </motion.li>
-                                    )
-                                })
-                            }
-                        </ul>
-                        <div className="relative aspect-video hidden xl:block w-full max-w-2xl justify-self-end overflow-hidden bg-dark-grey/5">
-                            <AnimatePresence>
-                                <motion.div
-                                    key={isHovered}
-                                    initial={{ opacity: 0, scale: 1.02, filter: "blur(8px)" }}
-                                    animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                                    exit={{ opacity: 0, scale: 0.97, filter: "blur(8px)" }}
-                                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                                    className="absolute inset-0"
-                                >
-                                    <Image
-                                        src={projectImg[isHovered] ?? ""}
-                                        alt=""
-                                        fill
-                                        className="w-full h-full object-cover"
-                                    />
-                                </motion.div>
-                            </AnimatePresence>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="h-12 md:h-24 xl:h-[25vh]" />
-
-                <div className="grid xl:min-h-[70svh] grid-cols-1 md:grid-cols-[minmax(240px,320px)_1fr] xl:grid-cols-[minmax(320px,450px)_1fr] w-full gap-4">
-                    <div className="bg-dark-grey/5 rounded-lg p-4 flex flex-col justify-between min-h-80 md:min-h-96">
-                        <div className="">
-                            <div className="flex items-start justify-between">
-                                <div className="size-10 rounded-lg bg-black flex items-center justify-center">
-                                    <div className="size-6 bg-paper rounded-lg" />
-                                </div>
-                                <span className="bg-dark-grey/20 flex items-center justify-center text-xs rounded-sm px-1.5 uppercase font-medium py-px">Get in touch</span>
-                            </div>
-                            <div className="space-y-1 mt-4">
-                                <h6 className="text-2xl font-medium">Looking for something else?</h6>
-                                <p className="text-base">Interested in working together? <br />Let&apos;s talk about it.</p>
-                            </div>
-                        </div>
-                        <div className="">
-                            <BookCallButton />
-                        </div>
-                    </div>
-                    <div className="bg-black rounded-lg flex items-center justify-center min-h-80 md:min-h-96">
-                        <motion.div
-                            animate={{ rotate: 90 }}
-                            transition={{ duration: 1.2, repeat: Infinity }}
-                            className="size-14 bg-paper rounded-xl flex items-center justify-center">
-                            <motion.div
-                                animate={{ scaleY: [1, 0, 1] }}
-                                transition={{
-                                    duration: 2.4,
-                                    repeat: Infinity,
-                                    ease: "easeInOut",
-                                }}
-                                className="bg-black size-8 origin-top"
-                            />
-                        </motion.div>
-                    </div>
-                </div>
-            </Wrapper>
-        </section>
-    )
+interface Look {
+  rotate: number;
+  className: string;
+  image: Source;
+  imageRotate: number;
+  imageClassName: string;
+  note: string;
+  noteClassName: string;
 }
 
-export default Services
+// One look per service, in the same order as the services in data.ts.
+const looks: Look[] = [
+  {
+    rotate: -3,
+    className: "bg-blush text-ink",
+    image: "/images/Photography/img5.webp",
+    imageRotate: 5,
+    imageClassName: "left-[19%] w-[62%]",
+    note: "hold still",
+    noteClassName: "left-[25%] bottom-[8%] -rotate-[8deg] text-white",
+  },
+  {
+    rotate: 2,
+    className: "bg-cobalt text-white xl:mt-9",
+    image: "/images/Logo-design/img4.webp",
+    imageRotate: -6,
+    imageClassName: "left-[15%] w-[70%]",
+    note: "more leg?",
+    noteClassName: "left-[19%] top-[5%] -rotate-[9deg] text-crimson",
+  },
+  {
+    rotate: -2,
+    className: "bg-crimson text-white xl:-mt-2.5",
+    image: "/images/Illustration/img6.webp",
+    imageRotate: 4,
+    imageClassName: "left-[14%] w-[72%] bg-white [&_img]:object-contain [&_img]:object-top",
+    note: "too nice",
+    noteClassName: "left-[30%] -bottom-[1%] rotate-[2deg] text-cobalt",
+  },
+  {
+    rotate: 3,
+    className: "bg-plum text-white xl:mt-7",
+    image: "/images/Graphic-design/img5.webp",
+    imageRotate: -5,
+    imageClassName: "left-[14%] w-[72%]",
+    note: "bigger!",
+    noteClassName: "left-[32%] bottom-[6%] -rotate-[8deg] text-crimson",
+  },
+  {
+    rotate: -2,
+    className: "bg-blush text-ink xl:-mt-1",
+    image: { loop: "stairs" },
+    imageRotate: 4,
+    imageClassName: "left-[14%] w-[72%]",
+    note: "again!",
+    noteClassName: "left-[17%] bottom-[5%] -rotate-[7deg] text-white",
+  },
+];
+
+const Services = () => {
+  return (
+    <section id="services" className="overflow-x-clip pb-20 pt-[5.5rem] md:pb-40 md:pt-36">
+      <Frame>
+        <Rise as="h2" className="display">Bring us the<br />missing part</Rise>
+        <ul className="mt-10 flex flex-col sm:grid sm:grid-cols-2 xl:mt-14 xl:flex xl:flex-row xl:items-start">
+          {services.map(({ name, line, items }, idx) => {
+            const look = looks[idx % looks.length];
+
+            return (
+              <li key={name} className="relative -mt-4 hover:z-10 first:mt-0 sm:mt-0 sm:last:col-span-2 sm:last:mx-auto sm:last:w-1/2 xl:last:mx-0 xl:last:w-auto xl:-ml-8 xl:flex-1 xl:first:ml-0">
+                <Tilt rotate={look.rotate} straighten lift={12} delay={idx * 0.1} className={classNames("flex min-h-[300px] flex-col justify-between gap-8 p-6 pb-9 xl:min-h-[480px] xl:pb-6", idx < services.length - 1 && "xl:pr-11", look.className)}>
+                  <div>
+                    <h3 className="font-display text-[clamp(1.75rem,2.7vw,2.75rem)] font-black leading-none tracking-[-0.02em] xl:text-[clamp(1.6rem,2vw,2.35rem)]">{name}</h3>
+                    <p className="mt-3.5">{line}</p>
+                  </div>
+                  <Blank delay={0.3 + idx * 0.1} className="@container aspect-[4/3] w-full">
+                    <Tilt rotate={look.imageRotate} delay={0.7 + idx * 0.1} className={classNames("absolute -top-[3%] h-[106%]", look.imageClassName)}>
+                      <Picture src={look.image} alt="" sizes="(max-width: 640px) 60vw, (max-width: 1024px) 28vw, 15vw" />
+                    </Tilt>
+                    <Handwriting delay={1.1 + idx * 0.1} className={classNames("text-[17cqw]", look.noteClassName)}>{look.note}</Handwriting>
+                  </Blank>
+                  <ul>
+                    {items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </Tilt>
+              </li>
+            );
+          })}
+        </ul>
+      </Frame>
+    </section>
+  );
+};
+
+export default Services;

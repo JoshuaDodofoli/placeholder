@@ -1,25 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --grey-1: #f6f4f1;
-  --grey-2: #e4ded2;
-  --grey-3: #454545;
-  --black: #000000;
-  --white: #ffffff;
-  --accent: #fffb00;
+  --ink: #0a0a0a;
+  --cobalt: #1d2bdb;
+  --crimson: #c9140e;
+  --blush: #f6bdf0;
+  --plum: #3a0f2e;
 }
 
 @theme inline {
-  --color-paper: var(--grey-1);
-  --color-stone: var(--grey-2);
-  --color-dark-grey: var(--grey-3);
-  --color-black: var(--black);
-  --color-white: var(--white);
-  --color-brand: var(--accent);
+  --color-ink: var(--ink);
+  --color-cobalt: var(--cobalt);
+  --color-crimson: var(--crimson);
+  --color-blush: var(--blush);
+  --color-plum: var(--plum);
 
-  --font-google: var(--font-google-sans);
-  --font-space: var(--font-space-grotesk);
-  --font-mono: var(--font-dm-mono);
+  --font-text: var(--font-inter-tight);
+  --font-display: var(--font-anybody);
+  --font-hand: var(--font-covered);
 
   --text-xs: 0.625rem; /* 10px */
   --text-sm: 0.813rem; /* 13px */
@@ -33,22 +31,129 @@
 }
 
 body {
-  @apply bg-paper/70 font-google;
+  @apply bg-white font-text text-[1.0625rem] font-medium leading-[1.45] text-ink md:text-lg md:leading-[1.45];
 }
 
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+/* In the base layer so tracking utilities can override it. */
+@layer base {
+  h1, h2, h3, h4, h5, h6,
+  p, span, li, div {
+    @apply tracking-normal;
+  }
 }
 
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
+/* Big Anybody headings. */
+@utility display {
+  font-family: var(--font-anybody), sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.75rem, 6.1vw, 6.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  @apply tracking-normal 
+/* Two hand-drawn frames, swapped a couple of times a second. */
+@keyframes shiver {
+  from { transform: rotate(0.6deg); }
+  to { transform: rotate(-0.6deg) translate(1px, 1px); }
 }
 
-p, span, li, div {
-  @apply tracking-normal
+@keyframes menu-drop {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes pop {
+  from { transform: translateY(40vh) rotate(9deg) scale(0.8); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shiver {
+    animation: shiver 0.5s steps(2, jump-none) infinite;
+  }
+
+  dialog[open] {
+    animation: menu-drop 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  /* Slides up, overshoots a little and settles. */
+  .pop[open] {
+    animation: pop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+}
+
+/* The copy that rolls in is a shadow one line below each letter. */
+.roll {
+  --line: 1.4em;
+  display: inline-block;
+  clip-path: inset(-0.15em -0.1em);
+  line-height: 1.1;
+  letter-spacing: inherit;
+}
+
+.roll span {
+  letter-spacing: inherit;
+}
+
+.roll > [aria-hidden] > span {
+  display: inline-block;
+  white-space: pre;
+  text-shadow: 0 var(--line) currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .roll > [aria-hidden] > span {
+    transition: transform 0.5s cubic-bezier(0.31, 0.75, 0.22, 1);
+  }
+
+  .group\/roll:focus-visible .roll > [aria-hidden] > span {
+    transform: translateY(calc(var(--line) * -1));
+  }
+
+  @media (hover: hover) {
+    .group\/roll:hover .roll > [aria-hidden] > span {
+      transform: translateY(calc(var(--line) * -1));
+    }
+  }
+}
+
+/* The small logo in the nav. Its frame leans one way, and the other way when pointed at. */
+.logo-letter {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+.logo-blank {
+  transform-box: fill-box;
+  transform-origin: center;
+  rotate: -7deg;
+}
+
+@keyframes logo-hop {
+  30% { transform: scaleY(0.7); }
+  60% { transform: scaleY(1.12); }
+  80% { transform: scaleY(0.96); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-blank {
+    transition: rotate 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .group\/logo:focus-visible .logo-letter {
+    animation: logo-hop 0.6s ease-out;
+  }
+
+  .group\/logo:focus-visible .logo-blank {
+    rotate: 7deg;
+  }
+
+  @media (hover: hover) {
+    .group\/logo:hover .logo-letter {
+      animation: logo-hop 0.6s ease-out;
+    }
+
+    .group\/logo:hover .logo-blank {
+      rotate: 7deg;
+    }
+  }
 }

@@ -1,26 +1,9 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Google_Sans, DM_Mono } from "next/font/google";
 import "./globals.css";
+import ConceptNote from "./components/ConceptNote";
 import Transition from "./components/transition/Transition";
 import LenisProvider from "./components/LenisProvider";
-
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-});
-
-const googleSans = Google_Sans({
-  variable: "--font-google-sans",
-  subsets: ["latin"],
-});
-
-const dmMono = DM_Mono({
-  variable: "--font-dm-mono",
-  weight: "400",
-  subsets: ["latin"],
-
-});
+import { fontVariables } from "./utils/fonts";
 
 export const metadata: Metadata = {
   title: "Placeholder",
@@ -35,12 +18,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={` ${spaceGrotesk.variable} ${googleSans.variable} ${dmMono.variable} antialiased`}
+        className={`${fontVariables} antialiased`}
       >
         <LenisProvider>
-          <Transition>
-            {children}
-          </Transition>
+          <ConceptNote>
+            <Transition>
+              {children}
+            </Transition>
+          </ConceptNote>
         </LenisProvider>
       </body>
     </html>
