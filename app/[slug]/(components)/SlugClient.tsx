@@ -17,7 +17,7 @@ const SlugClient = ({ project }: { project: Project }) => {
                         <SideBar {...project} />
                     </motion.div>
                     <motion.div variants={slugItem} className="w-full space-y-4 block lg:hidden">
-                        <h3 className="text-3xl sm:text-4xl leading-none font-medium">{project?.name}</h3>
+                        <h1 className="text-3xl sm:text-4xl leading-none font-medium">{project?.name}</h1>
                         <p className="text-sm leading-relaxed max-w-prose">{project?.desc}</p>
                         <ul className="text-xs font-medium flex flex-wrap items-center gap-2 mt-4">
                             <li className="bg-dark-grey/15 px-2 py-1 rounded-full">{project?.tag}</li>
